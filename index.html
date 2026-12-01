@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3b2236">
+<title>Клуб. Последняя страница (фанатская игра по DDLC)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20x%3D%2718%27%20y%3D%278%27%20width%3D%2764%27%20height%3D%2784%27%20rx%3D%2710%27%20fill%3D%27%23fffaf3%27%20stroke%3D%27%23a82f66%27%20stroke-width%3D%276%27/%3E%3Cpath%20d%3D%27M50%2068C20%2048%2035%2028%2050%2042%2065%2028%2080%2048%2050%2068z%27%20fill%3D%27%23f06aa0%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Neucha&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap">
+<style>
+:root{--cream:#fffaf3;--ink:#3b2236;--pink:#f06aa0;--deep:#a82f66;
+ --head:'Neucha','Comic Sans MS',cursive;--body:'Nunito',ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#2a1830;color:var(--ink);font-family:var(--body);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+a{color:var(--deep)}
+:focus-visible{outline:3px solid #ffd36a;outline-offset:2px}
+#backdrop{position:fixed;inset:-40px;filter:blur(30px) brightness(.55);pointer-events:none}
+#backdrop svg{width:100%;height:100%}
+#app{position:relative;margin:0 auto;width:100%;max-width:540px;height:100vh;height:100dvh;overflow:hidden;background:#ffe6ef;box-shadow:0 0 80px #0008;container-type:size}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
+
+/* сцена */
+#bg{position:absolute;inset:0;transition:opacity .5s}
+#bg svg{width:100%;height:100%;display:block}
+[data-hot]{cursor:pointer;transform-box:fill-box;transform-origin:50% 90%}
+[data-hot]:hover{filter:brightness(1.08)}
+[data-hot].boing{animation:boing .6s}
+@keyframes boing{20%{transform:scale(1.18,.8)}45%{transform:scale(.88,1.14) translateY(-7px)}70%{transform:scale(1.06,.95)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.float{animation:flo 4s ease-in-out infinite}
+@keyframes flo{50%{translate:0 -7px}}
+.petal{animation:petal 9s linear infinite}
+@keyframes petal{from{translate:0 -60px;rotate:0deg}to{translate:-90px 760px;rotate:360deg}}
+.twk{animation:twk 3s infinite}@keyframes twk{50%{opacity:.2}}
+.bubbletip{position:absolute;z-index:8;max-width:70%;background:var(--cream);border-radius:16px;padding:.45rem .8rem;font-weight:800;font-size:.85rem;transform:translate(-50%,-100%);box-shadow:0 4px 0 #d9a3bb;pointer-events:none;text-align:center;animation:pop .3s cubic-bezier(.3,2,.5,1)}
+@keyframes pop{from{scale:.3;opacity:0}}
+
+/* верх */
+#top{position:absolute;z-index:12;top:max(.5rem,env(safe-area-inset-top));left:.6rem;right:.6rem;display:flex;justify-content:space-between;gap:.4rem;align-items:flex-start}
+.chip{background:#fffaf3e8;border-radius:99px;padding:.3rem .75rem;font-weight:900;font-size:.78rem;box-shadow:0 3px 0 #d9a3bb;white-space:nowrap}
+#top .row{gap:.35rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:center}
+#hearts{position:absolute;z-index:11;top:3rem;left:.6rem;display:flex;gap:.3rem}
+#hearts span{font-size:.75rem;padding:.2rem .5rem}
+
+/* персонажи: значки-медальоны */
+#cast{position:absolute;z-index:6;left:0;right:0;bottom:calc(31% + 6px);display:flex;justify-content:center;gap:4cqw;pointer-events:none}
+.med{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:.15rem;transition:transform .35s cubic-bezier(.3,1.8,.5,1),opacity .35s,filter .35s;opacity:.88;animation:medin .6s cubic-bezier(.3,1.6,.5,1),flo 3.6s 1s ease-in-out infinite}
+@keyframes medin{from{transform:translateY(60px) scale(.4);opacity:0}}
+.med i{font-style:normal;width:min(19cqw,12cqh);height:min(19cqw,12cqh);border-radius:50%;display:grid;place-items:center;font-size:min(10cqw,6.4cqh);background:radial-gradient(circle at 34% 28%,#fff,var(--c));border:4px solid var(--cream);box-shadow:0 8px 0 var(--d),0 14px 24px #0004}
+.med b{margin-top:.5rem;background:var(--d);color:#fff;border-radius:99px;padding:.05rem .6rem;font:400 .95rem var(--head)}
+.med.talk{transform:scale(1.16) translateY(-8px);opacity:1;z-index:2}
+.med em{position:absolute;right:-8px;top:-14px;font-style:normal;font-size:1.5rem;background:var(--cream);border-radius:50% 50% 50% 6px;width:2.1rem;height:2.1rem;display:grid;place-items:center;box-shadow:0 3px 8px #0003;animation:pop .35s cubic-bezier(.3,2,.5,1)}
+.med.broken{animation:broke .5s steps(3) infinite}
+.med.broken i{filter:grayscale(1) contrast(2);border-style:dashed}
+@keyframes broke{33%{transform:translate(5px,-2px) skewX(14deg);clip-path:inset(10% 0 30% 0)}66%{transform:translate(-6px,3px) skewX(-9deg)}}
+
+/* окно текста: листок из тетради */
+#box{position:absolute;z-index:9;left:.6rem;right:.6rem;bottom:max(.6rem,env(safe-area-inset-bottom));height:calc(31% - 1.1rem);min-height:150px;background:var(--cream) repeating-linear-gradient(transparent 0 1.7rem,#f6c9da66 1.7rem calc(1.7rem + 1px));border-radius:8px 22px 10px 24px;box-shadow:0 6px 0 #d9a3bb,0 14px 30px #0004;padding:1.35rem 1.1rem .5rem;cursor:pointer;text-align:left}
+#name{position:absolute;top:-.85rem;left:1rem;transform:rotate(-2deg);background:var(--c,#f06aa0);color:#fff;font:400 1.15rem var(--head);padding:.15rem 1.1rem;box-shadow:0 3px 6px #0003;clip-path:polygon(0 8%,4% 0,96% 4%,100% 0,97% 50%,100% 100%,95% 94%,3% 100%,0 90%,3% 50%)}
+#text{font-weight:700;font-size:clamp(.92rem,4.1cqw,1.1rem);line-height:1.55;height:100%;overflow:auto;white-space:pre-wrap;padding-bottom:1.2rem}
+#box.nar #text{font-style:italic;color:#6c4d66}
+#more{position:absolute;right:1rem;bottom:.45rem;color:var(--pink);animation:flo 1s infinite}
+#tools{position:absolute;right:.6rem;top:-.8rem;display:flex;gap:.3rem}
+#tools button{background:var(--cream);border-radius:99px;font-size:.7rem;font-weight:900;padding:.2rem .6rem;box-shadow:0 2px 0 #d9a3bb}
+#tools button.on{background:var(--pink);color:#fff}
+
+/* выборы и окна */
+.jelly{display:inline-block;border-radius:99px;padding:.7rem 1.25rem;font-weight:900;color:#fff;background:linear-gradient(#ff92bc,#e2508a);box-shadow:inset 0 3px 5px #fff7,0 5px 0 #a82f66,0 9px 18px #0003;transition:transform .1s}
+.jelly:active{transform:translateY(4px);box-shadow:inset 0 3px 5px #fff7,0 1px 0 #a82f66}
+.jelly.soft{color:var(--ink);background:linear-gradient(#fff,#ffe9f1);box-shadow:0 5px 0 #d9a3bb,0 9px 18px #0002}
+.jelly:disabled{opacity:.45;cursor:default}
+#choices{position:absolute;z-index:14;left:0;right:0;top:0;bottom:calc(31% + 0px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;background:#3b223644}
+#choices .jelly{width:min(100%,340px);animation:pop .4s cubic-bezier(.3,1.7,.5,1) both}
+.layer{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;text-align:center;background:#3b2236b0;animation:fade .35s;overflow:auto}
+@keyframes fade{from{opacity:0}}
+.card{background:var(--cream);border-radius:26px;padding:1.3rem 1.1rem;width:min(100%,400px);max-height:92%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:.8rem;box-shadow:0 8px 0 #d9a3bb;font-weight:700;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.card h2,.card h3{font-family:var(--head);font-weight:400;color:var(--deep);line-height:1.1}
+.card h2{font-size:1.9rem}.card h3{font-size:1.5rem}
+.card small{opacity:.7;font-weight:700}
+.log{width:100%;text-align:left;display:flex;flex-direction:column;gap:.5rem;font-size:.9rem}
+.log b{color:var(--deep)}
+.album{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;width:100%}
+.album button{aspect-ratio:1;border-radius:14px;background:#f8dfe8;font-size:1.5rem}
+.album button:not(.got) span{filter:grayscale(1);opacity:.2}
+.album button.got{background:#fff;box-shadow:0 4px 0 #d9a3bb}
+.toast{position:absolute;z-index:90;left:50%;bottom:calc(31% + .3rem);translate:-50% 0;background:var(--cream);border-radius:99px;padding:.35rem 1rem .35rem .6rem;display:flex;gap:.5rem;align-items:center;font-weight:900;font-size:.85rem;white-space:nowrap;box-shadow:0 5px 0 #d9a3bb;pointer-events:none;animation:toast 2.4s forwards}
+.toast i{font-style:normal;font-size:1.5rem}
+@keyframes toast{0%{transform:translateY(-40px);opacity:0}12%,82%{transform:none;opacity:1}100%{transform:translateY(-20px);opacity:0}}
+.chapter{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2a1830;color:#ffe6ef;animation:chap 2.6s forwards;text-align:center;padding:1rem}
+.chapter h2{font:400 3rem var(--head)}
+.chapter p{font-weight:800;opacity:.8}
+@keyframes chap{0%{opacity:0}18%,78%{opacity:1}100%{opacity:0}}
+
+/* титульный экран */
+.title{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.85rem;padding:1.2rem 1.2rem 2rem;background:linear-gradient(transparent 20%,#ffe6efdd 62%)}
+.title h1{font:400 clamp(2.6rem,13cqw,4.4rem)/.95 var(--head);color:var(--deep);text-align:center;text-shadow:0 3px 0 #fff,0 0 24px #fff;margin-bottom:.5rem}
+.title h1 span{display:block;font-size:.5em;color:var(--ink)}
+.title .jelly{width:min(100%,280px)}
+.title small{font-weight:800;font-size:.72rem;text-align:center;opacity:.8}
+
+/* мини-игры */
+.mg{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:3.4rem .8rem .8rem;background:linear-gradient(#fff3f8f2,#ffe0ecf5);text-align:center;font-weight:800;animation:fade .4s;overflow:hidden}
+.mg h3{font:400 1.8rem var(--head);color:var(--deep);line-height:1.05}
+.mg p{max-width:32ch}
+.zone{position:relative;width:min(100%,420px);height:min(58%,430px);border-radius:26px;background:#fff9;box-shadow:inset 0 0 0 3px #fff;overflow:hidden;touch-action:none}
+.item{position:absolute;font-size:2.8rem;transform:translate(-50%,-50%);padding:.3rem;transition:transform .25s,opacity .25s,left .8s linear,top .8s linear}
+.item.got{transform:translate(-50%,-50%) scale(2);opacity:0;pointer-events:none}
+.slots{display:flex;gap:.5rem;font-size:1.7rem}.slots span{width:2.7rem;height:2.7rem;border-radius:14px;background:#fff;display:grid;place-items:center}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;width:min(100%,400px)}
+.word{background:var(--cream);border-radius:12px;padding:.75rem .2rem;font:400 1.15rem var(--head);box-shadow:0 4px 0 #d9a3bb;animation:pop .35s both}
+.word:active{transform:scale(.9)}
+.fans{display:flex;gap:1.4rem;font-size:2.4rem}.fans span{display:flex;flex-direction:column;align-items:center}.fans small{font-size:.75rem}
+.fans span.jump{animation:jump .6s}@keyframes jump{40%{transform:translateY(-22px) scale(1.25) rotate(-8deg)}}
+.big{font-size:5rem;line-height:1}
+.round{width:min(60cqw,30cqh);height:min(60cqw,30cqh);border-radius:50%;touch-action:none;position:relative;display:grid;place-items:center}
+.bowl{background:radial-gradient(circle,var(--dough,#fff3c4) 0 56%,#fff 57% 62%,#9fd6e6 63%);box-shadow:0 12px 0 #6fb0c4}
+.bowl .whisk{font-size:3.4rem;position:absolute;pointer-events:none;translate:var(--x,0) var(--y,0)}
+.bar{width:min(100%,330px);height:26px;border-radius:99px;background:#fff;position:relative;overflow:hidden;box-shadow:inset 0 3px 6px #0002}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ffb3cf,#e2508a)}
+.bar u{position:absolute;top:0;bottom:0;left:60%;width:28%;background:#ffd36a99}
+.bar s{position:absolute;top:0;bottom:0;width:8px;background:var(--ink);left:0}
+.cake{position:relative;font-size:min(34cqw,18cqh);line-height:1}
+.cake span{position:absolute;font-size:1.5rem;animation:pop .35s cubic-bezier(.3,2,.5,1)}
+.teacup{position:relative;width:170px;height:140px;border:7px solid #8a6fc0;border-top-width:3px;border-radius:10px 10px 70px 70px;background:#fff;overflow:hidden}
+.teacup i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#e9a65a,#a85f2a)}
+.teacup u{position:absolute;left:0;right:0;bottom:70%;height:20%;border-block:3px dashed #8a6fc0}
+.stream{height:50px;width:8px;border-radius:9px;background:#c97d3c;opacity:0}.stream.on{opacity:1}
+.books{display:flex;gap:.5rem;align-items:flex-end;height:190px;border-bottom:12px solid #8d6350;padding:0 .8rem}
+.book{width:46px;border-radius:8px 8px 2px 2px;box-shadow:inset 6px 0 0 #fff5;transition:transform .3s}
+.book.done{transform:translateY(-14px);outline:4px solid #ffd36a}
+.piano{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;width:min(100%,380px);height:min(34%,220px)}
+.piano button{border-radius:6px 6px 18px 18px;background:#fff;box-shadow:0 9px 0 #bda9c4;font-size:1.6rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.8rem}
+.piano button.lit{background:var(--c);transform:translateY(6px);box-shadow:0 3px 0 #bda9c4}
+.pixgrid{display:grid;grid-template-columns:repeat(4,56px);grid-auto-rows:56px;gap:2px;background:#2a1830;padding:6px;border-radius:12px}
+.pixgrid span{background:#40264a;display:grid;place-items:center;font:700 .7rem monospace;color:#6dffb0}
+.pixgrid span.on{animation:pop .3s}
+.glyph{position:absolute;transform:translate(-50%,-50%);width:3.2rem;height:3.2rem;border-radius:12px;background:#2a1830;color:#6dffb0;font:700 1.6rem monospace;transition:left .9s,top .9s}
+.glyph.got{background:#6dffb0;color:#2a1830;pointer-events:none}
+.typed{font:700 1.8rem monospace;letter-spacing:.1em;min-height:2.4rem}
+.hold{width:150px;height:150px;border-radius:50%;background:conic-gradient(#6dffb0 var(--p,0%),#40264a 0);display:grid;place-items:center;touch-action:none}
+.hold span{width:118px;height:118px;border-radius:50%;background:#2a1830;color:#fff;display:grid;place-items:center;font-weight:900}
+.mg.dark{background:#1c0f24f2;color:#f3e6ff}.mg.dark h3{color:#ff9cc5}
+.files{width:min(100%,420px);background:#f4eef8;border-radius:14px;overflow:hidden;color:var(--ink);box-shadow:0 20px 50px #0008;text-align:left}
+.files header{background:#6b5280;color:#fff;padding:.5rem .8rem;font:700 .85rem monospace}
+.files .f{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.65rem .8rem;border-bottom:1px solid #ddd0e6;font:700 .9rem monospace}
+.files .f.gone{color:#a58fb0;text-decoration:line-through}
+.files .f button{font:900 .75rem var(--body);background:#fff;border-radius:99px;padding:.35rem .8rem;box-shadow:0 2px 0 #bda9c4;text-decoration:none}
+.fish{position:absolute;font-size:2.6rem;translate:-50% -50%;transition:left 1.6s ease-in-out,top 1.6s ease-in-out,scale .3s,opacity .3s;padding:.4rem}
+.fish.got{scale:2;opacity:0;pointer-events:none}
+.lantern{position:absolute;font-size:3rem;translate:-50% -50%;transition:top 3s ease-in,opacity 3s}
+.lantern.up{top:-60px!important;opacity:0;pointer-events:none}
+.night{background:linear-gradient(#141238,#3d2260 70%,#7a3b6a)!important;color:#fff}
+.spark{position:absolute;width:10px;height:10px;border-radius:50%;translate:-50% -50%;animation:spark 1s ease-out forwards;pointer-events:none}
+@keyframes spark{60%{opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.frost{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.under{position:absolute;inset:0;display:grid;place-items:center;font:400 2.1rem/1.3 var(--head);color:var(--deep);padding:1rem}
+
+/* финал */
+.letter{font:400 1.35rem/1.8 var(--head);white-space:pre-wrap;text-align:left;width:100%}
+.poem{font:400 1.25rem/1.7 var(--head);white-space:pre-line}
+.final{background:linear-gradient(#ffb3d0f5,#e9d6fff5)}
+
+/* глитчи и лаги */
+#app.g1 #bg{animation:g1 6s steps(1) infinite}
+@keyframes g1{0%,100%{transform:none;filter:none}41%{transform:translateX(6px);filter:hue-rotate(35deg)}43%{transform:none;filter:none}77%{transform:skewX(2deg)}79%{transform:none}}
+#app.g2 #bg{animation:g2 2.4s steps(1) infinite;filter:saturate(.6)}
+@keyframes g2{0%,100%{transform:none}23%{transform:translate(-9px,2px) skewX(-3deg)}28%{transform:none}61%{transform:scale(1.04) translateX(7px)}68%{transform:none}}
+#app.g3 #box{animation:g3 3.1s steps(1) infinite}
+@keyframes g3{47%{transform:translate(4px,-2px)}51%{transform:translate(-5px,1px) skewX(3deg)}55%{transform:none}}
+.tear{position:absolute;left:0;right:0;z-index:60;pointer-events:none;backdrop-filter:hue-rotate(100deg) saturate(2.4);-webkit-backdrop-filter:hue-rotate(100deg) saturate(2.4);box-shadow:6px 0 #0ff5,-6px 0 #f0f5}
+.freeze{position:absolute;inset:0;z-index:70;cursor:wait;display:grid;place-items:center}
+.freeze i{width:46px;height:46px;border-radius:50%;border:5px solid #fff8;border-top-color:var(--deep);animation:spin .9s steps(5) infinite}
+@keyframes spin{to{rotate:360deg}}
+.fps{position:absolute;z-index:61;right:.6rem;top:3rem;font:700 .75rem monospace;color:#6dffb0;background:#000b;padding:.15rem .4rem;pointer-events:none}
+.sys{position:absolute;inset:0;z-index:75;display:grid;place-items:center;padding:1rem;background:#0006}
+.sys>div{width:min(100%,340px);background:#efecf2;border:2px solid #6b5280;border-radius:6px;overflow:hidden;font:700 .9rem system-ui,sans-serif;box-shadow:10px 10px 0 #0005}
+.sys header{background:#6b5280;color:#fff;padding:.35rem .7rem;font-size:.8rem}
+.sys p{padding:1rem .8rem}
+.sys .row{padding:0 .8rem .8rem;justify-content:flex-end}
+.sys button{border:1px solid #6b5280;border-radius:4px;background:#fff;padding:.35rem .9rem}
+.ghosttext{position:absolute;z-index:58;font:400 1.5rem var(--head);color:#6b0f3a;background:#fffd;padding:0 .4rem;pointer-events:none;rotate:-6deg}
+#app.void{background:#120a18}
+#app.void #box{background:#1f1228;color:#f3e6ff;box-shadow:0 6px 0 #4a2d5c}
+#app.void #box.nar #text{color:#bda6cc}
+
+@container (max-height:620px){
+ .mg{gap:.5rem;padding-top:3rem}.mg h3{font-size:1.4rem}.mg p{font-size:.85rem}.word{padding:.45rem .2rem}.books{height:150px}
+}
+@media (prefers-reduced-motion:reduce){.med,.petal,.float,.sway,#app.g1 #bg,#app.g2 #bg,#app.g3 #box{animation:none!important}}
+#app.calm #bg,#app.calm #box{animation:none!important;filter:none}
+#app.calm .tear{display:none}
+
+/* осмотр локации */
+.lookbar{position:absolute;z-index:10;left:0;right:0;bottom:max(1rem,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.7rem;pointer-events:none}
+.lookbar>*{pointer-events:auto}
+.lookbar .chip{white-space:normal;text-align:center;max-width:90%}
+#app.looking [data-hot]:not(.boing){animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 #fff)}50%{filter:drop-shadow(0 0 9px #fff) brightness(1.12)}}
+#app.frozen *:not(.freeze):not(.freeze *){animation-play-state:paused!important}
+.title{pointer-events:none}.title>*{pointer-events:auto}
+.title h1,.title small{pointer-events:none}
+.med{background:none;border:0}
+.egg,.cake{background:none}
+.t-calm,.t-snd{cursor:pointer}
+#app:has(.mg,.layer) .toast{bottom:auto;top:.6rem}
+[data-hot]:focus{outline:none}
+[data-hot]:focus-visible{outline:3px solid #ffd36a;outline-offset:3px}
+#app.void #tools button{color:var(--ink)}
+#app.void #tools button.on{color:#fff}
+#app.calm .med.broken{animation:none}
+.ends{font-size:min(13cqw,3.6rem);white-space:nowrap}
+#top .row{flex-wrap:nowrap}
+@container (max-width:370px){#top{left:.4rem;right:.4rem}.chip{font-size:.68rem;padding:.25rem .5rem}#top .row{gap:.25rem}#tools{gap:.2rem;right:.4rem}#tools button{font-size:.63rem;padding:.2rem .45rem}}
+.album{grid-template-columns:repeat(6,1fr);gap:.35rem}
+.album button{font-size:1.3rem;border-radius:12px}
+@container (max-height:620px){.card{gap:.5rem;padding:.9rem .9rem}.album button{aspect-ratio:1.15}}
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+<div id="app">
+  <div id="bg"></div>
+  <div id="top" hidden>
+    <span class="chip" id="where">Клуб</span>
+    <div class="row">
+      <button class="chip" id="albumBtn" aria-label="находки">⭐ <span id="num">0</span></button>
+      <button class="chip" id="sndBtn" aria-label="звук">🔊</button>
+      <button class="chip" id="menuBtn">меню</button>
+    </div>
+  </div>
+  <div id="cast"></div>
+  <div id="box" hidden role="button" tabindex="0" aria-label="дальше">
+    <div id="name"></div>
+    <div id="tools"><button id="logBtn">история</button><button id="autoBtn">авто</button><button id="skipBtn">пропуск</button></div>
+    <div id="text" aria-live="polite"></div>
+    <div id="more">▼</div>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+/* ============ НАСТРОЙКИ ============ */
+const CONFIG = {
+  // Настоящее имя той, кто играет. Моника «узнаёт» его в конце третьего акта.
+  realName: 'Цуки',
+  // Твоё письмо в самом конце. Переносы строк сохраняются.
+  letter: `Люблю тебя моя милая Сайори ток не убивай себя и пж ебни утку эту`,
+  // Подпись под письмом (можно оставить пустой).
+  signature: ''
+};
+/* =================================== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v); }
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+}
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const rand = (a, b) => a + Math.random() * (b - a);
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const app = $('#app');
+
+const KEY = 'club-last-page-v1';
+const freshRun = () => ({ chapter: null, aff: { n: 0, y: 0, m: 0 }, visits: [], words: [] });
+let S = { run: freshRun(), got: {}, mute: false, calm: false, done: false, agreed: false };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ================= ЗВУК: всё синтезируется ================= */
+let ac = null, out = null, noiseBuf = null;
+function initAudio() {
+  if (!ac) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    ac = new C(); out = ac.createDynamicsCompressor(); out.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ac.state === 'suspended') ac.resume();
+}
+function tone(f, dur = .15, vol = .12, type = 'sine', to = 0, when = 0) {
+  if (!ac || S.mute) return;
+  const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .05);
+}
+function noise(dur = .08, vol = .2, freq = 2000, q = 1, type = 'bandpass', when = 0) {
+  if (!ac || S.mute) return;
+  const t = ac.currentTime + when, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + dur + .05);
+}
+const SFX = {
+  blip: (f = 520) => tone(f * rand(.96, 1.04), .035, .035, 'triangle'),
+  tap: () => tone(rand(600, 760), .07, .07, 'sine', 950),
+  pop: () => { tone(rand(380, 520), .09, .25, 'sine', 90); noise(.03, .2, 3200, .8); },
+  soft: () => { tone(rand(180, 240), .12, .25, 'sine', 80); noise(.05, .08, 800, 1, 'lowpass'); },
+  squish: () => { noise(.2, .3, rand(500, 800), 5); tone(160, .18, .12, 'sine', 70); },
+  crunch: () => { for (let i = 0; i < 7; i++) noise(rand(.012, .035), rand(.1, .3), rand(1200, 6000), rand(1, 5), 'bandpass', rand(0, .15)); },
+  click: () => { noise(.02, .35, 3800, 4); tone(1700, .025, .06, 'square'); },
+  bell: (f = 880) => { tone(f, 1.4, .1); tone(f * 2.76, .7, .03); },
+  drop: () => { const f = rand(420, 700); tone(f, .16, .18, 'sine', f * 2.2); },
+  yay: () => [0, 4, 7, 12].forEach((s, i) => tone(523 * 2 ** (s / 12), .45, .09, 'triangle', 0, i * .08)),
+  bad: () => { tone(160, .25, .12, 'square', 90); },
+  glitch: () => { for (let i = 0; i < 9; i++) tone(rnd([90, 180, 1400, 2600, 60]), .03, .06, 'square', 0, i * .028); noise(.25, .12, rand(500, 5000), 8); },
+  boom: () => { noise(.6, .25, 500, .6, 'lowpass'); noise(.5, .1, 4000, .5, 'highpass', .12); }
+};
+/* фоновая музыка: свои короткие петли */
+const TUNES = {
+  home: { n: [0, 4, 7, 4, 9, 7, 4, 2], s: 420, w: 'triangle', base: 392 },
+  club: { n: [0, 7, 4, 7, 5, 9, 7, 2, 4, 12, 9, 7], s: 330, w: 'triangle', base: 440 },
+  cozy: { n: [0, 3, 7, 10, 8, 7, 3, 5], s: 560, w: 'sine', base: 349 },
+  broken: { n: [0, 6, 1, 7, 0, 0, 13, 6], s: 470, w: 'sawtooth', base: 233 },
+  void: { n: [0, 7, 3, 10, 2, 9], s: 900, w: 'sine', base: 196 },
+  fest: { n: [0, 4, 7, 9, 12, 9, 7, 4, 5, 9, 12, 14], s: 270, w: 'triangle', base: 523 }
+};
+let tune = null, tuneT = 0, tuneI = 0;
+function music(name) {
+  if (tune === name) return; tune = name; clearTimeout(tuneT);
+  const t = TUNES[name]; if (!t) return;
+  const step = () => {
+    if (!document.hidden) {
+      const broken = name === 'broken', k = tuneI++;
+      const f = t.base * 2 ** (t.n[k % t.n.length] / 12) * (broken ? rand(.94, 1.03) : 1);
+      tone(f, broken ? .2 : .9, broken ? .018 : .032, t.w);
+      if (k % 4 === 0) tone(f / 2, 1.4, .022);
+    }
+    tuneT = setTimeout(step, name === 'broken' && Math.random() < .12 ? 90 : t.s);
+  };
+  step();
+}
+
+/* ================= СЕРДЕЧКИ ================= */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], raf = 0;
+function sizeFx() { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', sizeFx); sizeFx();
+function hearts(x, y, n = 5, big = 1, colors) {
+  for (let i = 0; i < n; i++) parts.push({ x, y, vx: rand(-2.4, 2.4) * big, vy: rand(-4, -.6) * big, s: rand(7, 17) * big, a: 1, c: rnd(colors || ['#ff4d94', '#ff8dbb', '#ffc2da', '#c9a2ff', '#fff']) });
+  if (parts.length > 220) parts.splice(0, parts.length - 220);
+  if (!raf) raf = requestAnimationFrame(frame);
+}
+function frame() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.a > .03);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += .11; p.a -= .02;
+    cx.globalAlpha = Math.max(0, p.a); cx.fillStyle = p.c; const { x, y, s } = p;
+    cx.beginPath(); cx.moveTo(x, y + s * .42); cx.bezierCurveTo(x - s * .95, y - s * .2, x - s * .5, y - s * .85, x, y - s * .35); cx.bezierCurveTo(x + s * .5, y - s * .85, x + s * .95, y - s * .2, x, y + s * .42); cx.fill();
+  }
+  cx.globalAlpha = 1; raf = parts.length ? requestAnimationFrame(frame) : 0;
+}
+addEventListener('pointerdown', e => { initAudio(); hearts(e.clientX, e.clientY, 5); }, true);
+addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+
+/* ================= НАХОДКИ ================= */
+const STICKERS = [
+ ['alarm','⏰','Будильник','Утро дома'],['plush','🧸','Мишка','Утро дома'],['cookiejar','🍪','Заначка','Утро дома'],['curtain','🪟','Солнце','Утро дома'],
+ ['bird','🐦','Птичка','По дороге в школу'],['cat','🐱','Кот на заборе','По дороге в школу'],['vending','🥤','Автомат с соком','По дороге в школу'],
+ ['board','📋','Доска клуба','Комната клуба'],['globe','🌍','Глобус','Комната клуба'],['clock','🕰️','Странные часы','Комната клуба'],['window','🌸','Лепестки','Комната клуба'],
+ ['oven','🔥','Горячая духовка','У Нацуки'],['manga','📚','Тайник с мангой','У Нацуки'],
+ ['candle','🕯️','Свеча','У Юри'],['owl','🦉','Сова','У Юри'],
+ ['metronome','🎵','Метроном','У Моники'],['cactus','🌵','Кактус','У Моники'],
+ ['baker','🧁','Пекарь','Помоги Нацуки'],['teaist','🫖','Чайная мастерица','Помоги Юри'],['pianist','🎹','Пианистка','Помоги Монике'],
+ ['poet','📝','Поэтесса','Напиши три стиха'],['memory','💾','Я помню','Пройди помехи'],['heart','💗','Никого не удаляем','Помирись с Моникой'],
+ ['fisher','🐠','Рыбачка','Фестиваль'],['lights','🏮','Фонарики','Фестиваль'],['boom','🎆','Салют','Фестиваль'],
+ ['garland','🎐','Гирлянда','Фестиваль'],['sweet','🍭','Сладкий прилавок','Фестиваль'],['story','🔖','Книжный прилавок','Фестиваль'],['song','🎶','Музыкальный прилавок','Фестиваль'],
+ ['stars','🌟','Звёздный гость','Фестиваль: нажми на луну'],['ending','📖','Последняя страница','Дойди до конца'],['all','👭','Все вместе','Побывай у всех троих']
+];
+const ST = Object.fromEntries(STICKERS.map(s => [s[0], s]));
+const total = () => Object.keys(S.got).filter(k => ST[k]).length;
+function get(id) {
+  if (!ST[id] || S.got[id]) return false;
+  S.got[id] = 1; save(); updateNum();
+  const [, emo, name] = ST[id];
+  $$('.toast').forEach(t => t.remove());
+  const t = el('div', { class: 'toast', role: 'status' }, el('i', {}, emo), `Находка: ${name}`);
+  app.append(t); setTimeout(() => t.remove(), 2400); SFX.yay();
+  return true;
+}
+const updateNum = () => $('#num').textContent = `${total()}/${STICKERS.length}`;
+/* ================= ФОНЫ (всё нарисовано здесь) ================= */
+const R = (x, y, w, h, f, r = 0, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${extra}/>`;
+const C = (x, y, r, f, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${extra}/>`;
+const P = (d, f, extra = '') => `<path d="${d}" fill="${f}" ${extra}/>`;
+const T = (x, y, s, t, f = '#3b2236', extra = '') => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="${f}" ${extra}>${t}</text>`;
+const H = (id, body) => `<g data-hot="${id}" role="button" tabindex="0" aria-label="${id}">${body}</g>`;
+const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const petals = (n, c = '#ff9cc5') => [...Array(n)].map((_, i) => `<path class="petal" style="animation-delay:-${(i * 1.7) % 9}s;animation-duration:${7 + i % 5}s" d="M${40 + (i * 79) % 400} 0q8 -7 11 2q-3 9 -11 -2z" fill="${c}"/>`).join('');
+const floor = (y, a, b) => R(0, y, 400, 700 - y, a) + [...Array(6)].map((_, i) => P(`M${i * 90 - 40} ${y}L${i * 150 - 190} 700`, 'none', `stroke="${b}" stroke-width="2"`)).join('') + R(0, y, 400, 7, b);
+const shelf = (x, y, w, cols) => R(x, y, w, 8, '#8d6350', 3) + cols.map((c, i) => R(x + 6 + i * 13, y - 28 - (i * 7) % 13, 10, 28 + (i * 7) % 13, c, 2)).join('');
+const win = (x, y, w, h, sky, extra = '') => R(x - 6, y - 6, w + 12, h + 12, '#fff', 14) + R(x, y, w, h, sky, 8) + extra + R(x + w / 2 - 3, y, 6, h, '#fff') + R(x, y + h / 2 - 3, w, 6, '#fff') + R(x - 14, y + h + 4, w + 28, 10, '#f3c9d6', 4);
+
+const BG = {
+  room: () => `<defs>${grad('a', '#ffe3ee', '#ffd0e0')}${grad('sky', '#9fd8ff', '#e8f7ff')}</defs>` + R(0, 0, 400, 700, 'url(#a)') +
+    [...Array(40)].map((_, i) => C(20 + (i % 6) * 72 + (i % 2) * 20, 40 + Math.floor(i / 6) * 62, 3, '#fff')).join('') +
+    H('curtain', win(70, 110, 120, 140, 'url(#sky)', C(100, 140, 17, '#ffd965', 'class="float"')) + P('M62 100q30 80 4 164h-22V100z', '#ff9fc2') + P('M198 100q-30 80 -4 164h22V100z', '#ff9fc2')) +
+    shelf(226, 190, 130, ['#7fb8e0', '#f2a65e', '#9bd1a5', '#c59be0']) +
+    H('alarm', C(325, 158, 22, '#ff6b8f') + C(325, 158, 16, '#fff') + P('M325 148v10l8 5', 'none', 'stroke="#3b2236" stroke-width="3"') + C(308, 137, 8, '#ff6b8f') + C(342, 137, 8, '#ff6b8f')) +
+    floor(380, '#e9bfa6', '#d5a68c') + R(40, 330, 190, 110, '#fff', 26) + R(40, 370, 190, 80, '#ff93bb', 18) + R(56, 316, 74, 40, '#fff6c9', 18) +
+    H('plush', C(180, 330, 23, '#c9915f') + C(163, 311, 9, '#c9915f') + C(197, 311, 9, '#c9915f') + C(172, 327, 3, '#3b2236') + C(188, 327, 3, '#3b2236') + C(180, 338, 8, '#f3d5b5')) +
+    H('cookiejar', R(278, 318, 62, 70, '#d9f1ff', 18, 'opacity=".9"') + R(284, 306, 50, 15, '#ff93bb', 6) + C(296, 362, 14, '#dd9d55') + C(320, 370, 14, '#dd9d55') + C(310, 342, 14, '#dd9d55') + C(308, 340, 2.5, '#6d3a22') + C(294, 364, 2.5, '#6d3a22') + C(322, 372, 2.5, '#6d3a22')),
+
+  street: () => `<defs>${grad('s', '#a9dcff', '#ffe1ec')}</defs>` + R(0, 0, 400, 700, 'url(#s)') +
+    `<g class="float">${C(90, 100, 26, '#fff')}${C(120, 92, 32, '#fff')}${C(150, 104, 22, '#fff')}</g><g class="float" style="animation-delay:-2s">${C(300, 150, 20, '#fff')}${C(325, 144, 24, '#fff')}</g>` +
+    R(140, 210, 150, 160, '#f6e3d0', 6) + P('M130 214L215 160L300 214z', '#c9707e') + [0, 1, 2].map(i => [0, 1].map(j => R(158 + i * 42, 232 + j * 48, 26, 30, '#8fc4e8', 4)).join('')).join('') +
+    R(0, 370, 400, 330, '#b9dba0') + P('M170 370h90l120 330H20z', '#e9d9cc') +
+    R(48, 250, 18, 140, '#8a5f4d', 8) + [[56, 220, 52], [20, 255, 36], [100, 250, 38], [70, 185, 34]].map(([x, y, r]) => C(x, y, r, '#ffb3d0')).join('') +
+    H('bird', `<g class="float">${C(104, 168, 15, '#6fb4e6')}${C(113, 160, 9, '#6fb4e6')}${P('M121 159l11 4l-11 4z', '#f2a23a')}${C(115, 157, 2.2, '#222')}</g>`) +
+    R(246, 340, 150, 10, '#a47a5c') + [0, 1, 2, 3, 4].map(i => R(252 + i * 32, 328, 10, 70, '#a47a5c', 3)).join('') +
+    H('cat', `<g transform="translate(-66 0)">` + C(318, 318, 22, '#f0a45c') + P('M299 306l2-24l17 14zM337 306l-2-24l-17 14z', '#f0a45c') + C(310, 315, 3, '#222') + C(326, 315, 3, '#222') + P('M313 325q5 5 10 0', 'none', 'stroke="#222" stroke-width="2"') + P('M338 334q30 4 22-28', 'none', 'stroke="#f0a45c" stroke-width="9" stroke-linecap="round"') + '</g>') +
+    H('vending', `<g transform="translate(8 70)">` + R(292, 190, 62, 112, '#e2506f', 10) + R(300, 200, 46, 56, '#fff', 6) + [0, 1, 2].map(i => R(305 + i * 13, 208, 9, 18, ['#ffb23e', '#7bd08a', '#7bb8ff'][i], 3) + R(305 + i * 13, 232, 9, 18, ['#c58cf0', '#ffb23e', '#ff8dbb'][i], 3)).join('') + R(308, 270, 30, 14, '#3b2236', 4) + '</g>') +
+    petals(16),
+
+  club: () => `<defs>${grad('w', '#fff0e2', '#ffdfd2')}${grad('sk', '#ffc9a8', '#ffe8c8')}</defs>` + R(0, 0, 400, 700, 'url(#w)') +
+    H('window', win(52, 96, 86, 170, 'url(#sk)', C(80, 130, 10, '#fff') + P('M60 266q30-60 72-24v24z', '#ffb3d0'))) +
+    H('board', R(158, 108, 150, 108, '#a97c5d', 8) + R(165, 115, 136, 94, '#3f6e5a', 4) + T(233, 146, 17, 'ЛИТ. КЛУБ', '#fff', 'font-weight="700"') + T(233, 174, 13, 'фестиваль скоро!', '#ffe08a') + P('M185 188q24 16 48 0t48 0', 'none', 'stroke="#ffb3d0" stroke-width="3"')) +
+    H('clock', C(342, 112, 25, '#fff', 'stroke="#8d6350" stroke-width="6"') + `<path d="M342 112V96" stroke="#3b2236" stroke-width="3"/><path d="M342 112h12" stroke="#3b2236" stroke-width="3"/>`) +
+    shelf(290, 260, 92, ['#e57b8d', '#7fb8e0', '#c59be0', '#9bd1a5', '#f2c25e', '#e57b8d']) + shelf(290, 312, 92, ['#9bd1a5', '#f2c25e', '#e57b8d', '#7fb8e0']) +
+    floor(350, '#d9a886', '#c48f6c') +
+    H('globe', R(176, 336, 40, 8, '#8d6350', 3) + R(193, 322, 6, 16, '#8d6350') + C(196, 300, 26, '#7bc2ea') + P('M180 290q14-12 22 2t-8 18q-8-4-14-20zM205 306q12-6 12 6t-14 8z', '#86c77d')) +
+    [[40, 392], [225, 392], [130, 462]].map(([x, y]) => R(x, y, 135, 22, '#f0cba6', 6) + R(x + 12, y + 20, 10, 60, '#b8845f') + R(x + 112, y + 20, 10, 60, '#b8845f')).join('') + petals(5),
+
+  kitchen: () => R(0, 0, 400, 700, '#ffe9d9') + [...Array(30)].map((_, i) => R((i % 6) * 70, Math.floor(i / 6) * 60 + 60, 68, 58, (i + Math.floor(i / 6)) % 2 ? '#ffd9e4' : '#fff2f5', 4)).join('') +
+    H('manga', shelf(55, 178, 130, ['#ff6b8f', '#ffb23e', '#7bb8ff', '#c58cf0', '#ff8dbb', '#7bd08a', '#ffb23e', '#ff6b8f', '#7bb8ff'])) +
+    R(222, 100, 130, 80, '#fff', 12) + T(287, 134, 15, 'РЕЦЕПТ', '#a82f66', 'font-weight="700"') + T(287, 160, 20, '🧁 × 40') +
+    R(40, 300, 340, 30, '#c98a6a', 8) +
+    H('oven', R(235, 232, 115, 92, '#f2f2f6', 12) + R(248, 252, 90, 58, '#46303f', 8) + `<g class="twk">${R(256, 292, 74, 8, '#ff9a3d', 4)}</g>` + C(256, 242, 4, '#e2508a') + C(272, 242, 4, '#e2508a')) +
+    P('M80 298q4-44 44-44t44 44z', '#8ed0e0') + P('M120 262l36-52', 'none', 'stroke="#b8845f" stroke-width="8" stroke-linecap="round"') +
+    floor(330, '#e5b79c', '#cd9a7d'),
+
+  library: () => `<defs>${grad('l', '#4a3668', '#7a5890')}</defs>` + R(0, 0, 400, 700, 'url(#l)') +
+    [140, 200, 260].map((y, i) => shelf(40, y, 150, ['#e57b8d', '#7fb8e0', '#c59be0', '#9bd1a5', '#f2c25e', '#e57b8d', '#8d9be0', '#d9a0b5', '#9bd1a5', '#f2c25e'].slice(i))).join('') +
+    win(235, 100, 105, 130, '#1d1e4d', C(312, 126, 15, '#fff3b8') + C(255, 120, 2, '#fff', 'class="twk"') + C(272, 190, 2, '#fff', 'class="twk"') + C(322, 205, 2.5, '#fff', 'class="twk"')) +
+    H('owl', C(222, 272, 22, '#a9805c') + P('M203 262l1-22l14 10zM241 262l-1-22l-14 10z', '#a9805c') + C(214, 268, 9, '#fff') + C(230, 268, 9, '#fff') + C(214, 268, 4, '#222') + C(230, 268, 4, '#222') + P('M218 278h8l-4 8z', '#f2a23a')) +
+    floor(350, '#6b4a5c', '#533848') + R(130, 320, 210, 20, '#a97c5d', 8) + R(150, 340, 12, 80, '#7d5640') + R(308, 340, 12, 80, '#7d5640') +
+    H('candle', R(292, 280, 16, 40, '#fff1d6', 4) + `<g class="sway">${P('M300 280q-13-14 0-32q13 18 0 32z', '#ffb23e')}</g>` + C(300, 266, 30, '#ffd36a', 'opacity=".18" class="twk"')) +
+    P('M165 296h52q2 26-26 26t-26-26z', '#d9c5ff') + P('M215 300q20 0 6 18', 'none', 'stroke="#d9c5ff" stroke-width="6"') + `<path class="float" d="M180 286q-8-14 4-24M198 286q-8-14 4-24" stroke="#fff8" stroke-width="3" fill="none"/>`,
+
+  music: () => `<defs>${grad('m', '#dff3e6', '#bfe3d2')}</defs>` + R(0, 0, 400, 700, 'url(#m)') + win(60, 96, 110, 150, '#bfe6ff', C(140, 130, 20, '#fff')) +
+    H('metronome', P('M232 232l18-82h20l18 82z', '#a97c5d') + `<path class="sway" d="M260 160v56" stroke="#fff" stroke-width="4"/>` + C(260, 196, 6, '#e2508a')) +
+    H('cactus', R(315, 190, 20, 48, '#5fae74', 10) + R(300, 198, 12, 24, '#5fae74', 6) + R(338, 188, 12, 22, '#5fae74', 6) + P('M304 232h42l-6 28h-30z', '#e08a62') + C(325, 188, 6, '#ff8dbb')) +
+    floor(350, '#d6b293', '#bf9777') + P('M70 280h230q40 6 40 50v40H70z', '#2f2438') + R(78, 352, 254, 24, '#fff', 4) + [...Array(15)].map((_, i) => R(90 + i * 16, 352, 6, 14, '#222', 2)).join('') + R(92, 376, 14, 70, '#2f2438') + R(310, 376, 14, 70, '#2f2438') +
+    [0, 1, 2].map(i => T(130 + i * 70, 262 - (i % 2) * 20, 28, '♪', '#3f8f72', `class="float" style="animation-delay:-${i}s"`)).join(''),
+
+  fest: () => `<defs>${grad('f', '#1b1647', '#b4527f')}</defs>` + R(0, 0, 400, 700, 'url(#f)') +
+    [...Array(30)].map((_, i) => C((i * 97) % 400, (i * 53) % 220 + 20, 1 + i % 3 * .6, '#fff', `class="twk" style="animation-delay:-${i % 7 * .4}s"`)).join('') +
+    H('stars', C(310, 100, 30, '#fff3b8') + C(322, 92, 25, '#2d2158', 'opacity=".55"')) +
+    H('garland', R(10, 150, 380, 70, 'transparent') + P('M10 160q95 55 190 0q95 55 190 0', 'none', 'stroke="#fff6" stroke-width="2"') + [40, 90, 140, 260, 310, 360].map((x, i) => `<g class="sway" style="animation-delay:-${i * .7}s">${R(x - 12, 180 + (i % 3 === 1 ? 6 : -4), 24, 32, i % 2 ? '#ffb23e' : '#ff5f7e', 10)}${C(x, 196 + (i % 3 === 1 ? 6 : -4), 18, '#ffd36a', 'opacity=".22"')}</g>`).join('')) +
+    [[30, '#ff7ba6', '🧁', 'sweet'], [150, '#8d7be0', '📖', 'story'], [270, '#4fb592', '🎵', 'song']].map(([x, c, e, id]) => H(id, R(x + 6, 300, 90, 90, '#f6e0cf', 4) + P(`M${x - 4} 300l14-40h90l14 40z`, c) + [0, 1, 2, 3].map(i => C(x + 9 + i * 28, 301, 14, i % 2 ? '#fff' : c)).join('') + T(x + 51, 352, 34, e) + R(x, 364, 102, 12, '#a97c5d', 4))).join('') +
+    R(0, 390, 400, 310, '#4a2b52') + P('M150 390h100l110 310H40z', '#6d4468'),
+
+  void: () => R(0, 0, 400, 700, '#0f0816') + [...Array(9)].map((_, i) => P(`M200 330L${i * 60 - 40} 700`, 'none', 'stroke="#6b3a8a" stroke-width="1"')).join('') + [345, 365, 395, 440, 510, 610].map(y => P(`M0 ${y}H400`, 'none', 'stroke="#6b3a8a" stroke-width="1"')).join('') +
+    [...Array(36)].map((_, i) => R((i * 113) % 396, (i * 71) % 320 + 10, 4, 4, ['#6dffb0', '#ff6bb0', '#fff'][i % 3], 0, `class="twk" style="animation-delay:-${i % 9 * .3}s"`)).join('') +
+    `<g class="float">${R(130, 300, 140, 16, '#8d6350', 5)}${R(142, 316, 10, 46, '#6b4a3c')}${R(248, 316, 10, 46, '#6b4a3c')}${R(175, 280, 42, 20, '#fff', 3)}</g>` +
+    T(120, 150, 12, 'club_room.bg — не найден', '#6dffb0', 'opacity=".55" font-family="monospace"') + T(290, 230, 12, 'NaN NaN NaN', '#ff6bb0', 'opacity=".5" font-family="monospace"'),
+
+  black: () => R(0, 0, 400, 700, '#140a1a')
+};
+const svg = name => `<svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${BG[name]()}</svg>`;
+
+/* что говорят предметы при нажатии */
+const HOT = {
+  alarm: ['Дзынь! Я уже… почти встала.', 'Он смотрит на меня с осуждением.'],
+  plush: ['Мистер Плюш желает удачи.', 'Обняла. Теперь не хочу отпускать.'],
+  cookiejar: ['Одна на дорожку. Или три.', 'Хрум.'],
+  curtain: ['Солнышко! Привет!', 'Какая сегодня погода для приключений!'],
+  bird: ['Чирик! Это значит «опаздываешь».', 'Птичка репетирует к фестивалю.'],
+  cat: ['Мяу. Пропуск: одно почёсывание.', 'Мрррр.'],
+  vending: ['Бдыщ! Выпал клубничный сок.', 'Он проглотил монетку и молчит.'],
+  board: ['Моника красиво пишет мелом.', 'Я пририсую котика. Вот.'],
+  globe: ['Крутись, планета!', 'Тут должен быть остров из печенья.'],
+  clock: ['Тик… так… тик… тик… тик…', 'Стрелки только что дёрнулись назад?'],
+  window: ['Лепестки залетают прямо на парты.', 'Если поймать лепесток, сбудется желание.'],
+  oven: ['Горячо! Нацуки ругается за такое.', 'Пахнет ванилью.'],
+  manga: ['«Манга тоже литература!» — это тут выгравировано в воздухе.', 'Третий том явно зачитан до дыр.'],
+  candle: ['Огонёк кланяется.', 'Не дуть. Юри расстроится.'],
+  owl: ['Ух-ху.', 'Сова прочитала всю библиотеку и не впечатлена.'],
+  metronome: ['Тик-так, ровнее некуда.', 'Моника говорит, он помогает думать.'],
+  cactus: ['Ай. Дружба на расстоянии.', 'У него цветочек! Он старается.'],
+  garland: ['Фонарики качаются и шепчутся.', 'Один горит чуть ярче. Наверное, мой.'],
+  sweet: ['Кексы разлетаются! Один я спасла. В себя.', 'Нацуки делает вид, что не рада очереди.'],
+  story: ['Юри подписала каждую закладку.', 'Сборник пахнет типографией и чаем.'],
+  song: ['Три ноты, и прохожие уже подпевают.', 'Табличка: «Моника играет по настроению».'],
+  stars: ['Луна подмигнула. Мне не показалось.', 'Кажется, оттуда кто-то смотрит и улыбается.']
+};
+/* ================= ГЕРОИНИ ================= */
+const CHARS = {
+  s: { name: 'Сайори', e: '☀️', c: '#ffb98a', d: '#d9665c', f: 640 },
+  m: { name: 'Моника', e: '🖋️', c: '#7fd6a4', d: '#24855a', f: 520 },
+  n: { name: 'Нацуки', e: '🧁', c: '#ff93ab', d: '#c93a66', f: 760 },
+  y: { name: 'Юри', e: '🫖', c: '#b49be8', d: '#6247a8', f: 400 }
+};
+
+/* ================= МИНИ-ИГРЫ ================= */
+const WORDS = {
+  n: ['кексик', 'котёнок', 'пушистый', 'сахар', 'прыг-скок', 'конфета', 'зайчик', 'румянец', 'клубника', 'шарик', 'каникулы', 'пижама', 'хрум', 'мармелад', 'носочки', 'щекотка', 'пузырьки', 'крошки', 'пончик', 'варежки', 'вишенка'],
+  y: ['туман', 'свеча', 'шёпот', 'лабиринт', 'полночь', 'бархат', 'сумерки', 'перо', 'тайна', 'эхо', 'фиалка', 'аромат', 'зеркало', 'паутинка', 'листопад', 'янтарь', 'тишина', 'чернила', 'дождь', 'закладка', 'мята'],
+  m: ['рассвет', 'обещание', 'выбор', 'мелодия', 'экран', 'горизонт', 'звезда', 'память', 'голос', 'свобода', 'встреча', 'вечность', 'клавиши', 'окно', 'правда', 'шаг', 'смысл', 'сцена', 'аккорд', 'завтра', 'рядом']
+};
+
+function stage(title, hint, cls = '') {
+  const root = el('div', { class: 'mg ' + cls }, el('h3', {}, title), el('p', {}, hint));
+  app.append(root);
+  return root;
+}
+/* общий финал: сообщение и кнопка «Дальше» */
+function finish(root, msg, resolve, value) {
+  if (root.dataset.done) return;
+  root.dataset.done = '1';
+  setTimeout(() => {
+    if (!root.isConnected) return;
+    SFX.yay();
+    hearts(innerWidth / 2, innerHeight * .4, 40, 1.7);
+    root.append(el('div', { class: 'layer' }, el('div', { class: 'card' }, el('h3', {}, msg),
+      el('button', { class: 'jelly win', onclick: () => { SFX.tap(); root.remove(); resolve(value); } }, 'Дальше'))));
+  }, 450);
+}
+/* пока кнопку держат пальцем или пробелом */
+function holdable(btn, down, up) {
+  let held = false;
+  const on = () => { if (!held) { held = true; down(); } };
+  const off = () => { if (held) { held = false; up(); } };
+  btn.addEventListener('pointerdown', e => { try { btn.setPointerCapture(e.pointerId); } catch (x) {} on(); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) btn.addEventListener(t, off);
+  btn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); on(); } });
+  btn.addEventListener('keyup', off);
+}
+const loop = (root, fn) => { let last = performance.now(); const f = now => { if (!root.isConnected || root.dataset.done) return; fn(Math.min(.05, (now - last) / 1000), now); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+const GAMES = {
+  bag: () => new Promise(res => {
+    const root = stage('Собери сумку', 'Нужны тетрадь, ручка, печенье и сок. Остальное оставь дома.');
+    const items = shuffle([['📓', 'Тетрадь', 1], ['🖊️', 'Ручка', 1], ['🍪', 'Печенье', 1], ['🧃', 'Сок', 1], ['🧦', 'Одинокий носок. Пусть ждёт пару.'], ['🍕', 'Вчерашняя пицца. Заманчиво, но нет.'], ['🪀', 'Йо-йо отберут на первой же перемене.'], ['🦆', 'Уточка остаётся дома за главную.']]);
+    const slots = el('div', { class: 'slots' }, [0, 1, 2, 3].map(() => el('span', {})));
+    const zone = el('div', { class: 'zone' }), say = el('p', {}, ' ');
+    let got = 0;
+    items.forEach(([e, text, need], i) => {
+      const b = el('button', { class: 'item', 'data-need': need ? 1 : 0, 'aria-label': text, style: `left:${18 + (i % 3) * 32 + rand(-4, 4)}%;top:${17 + Math.floor(i / 3) * 33 + rand(-4, 4)}%` }, e);
+      b.addEventListener('click', () => {
+        if (need) { b.classList.add('got'); slots.children[got++].textContent = e; say.textContent = text + ' в сумке!'; SFX.pop(); if (got === 4) finish(root, 'Сумка собрана!', res); }
+        else { say.textContent = text; SFX.squish(); b.animate([{ rotate: '-18deg' }, { rotate: '18deg' }, { rotate: '0deg' }], 350); }
+      });
+      zone.append(b);
+    });
+    root.append(slots, zone, say);
+  }),
+
+  poem: () => new Promise(res => {
+    const NEED = 7, score = { n: 0, y: 0, m: 0 }, used = new Set(), mine = [];
+    const root = stage('Моё стихотворение', 'Выбери семь слов. У каждой подруги свои любимые.');
+    const count = el('div', { class: 'chip' }), grid = el('div', { class: 'words' });
+    const fans = el('div', { class: 'fans' }, ['n', 'y', 'm'].map(k => el('span', { 'data-k': k }, CHARS[k].e, el('small', {}, CHARS[k].name))));
+    const deal = () => {
+      count.textContent = `${mine.length} из ${NEED}`;
+      const nine = shuffle(['n', 'y', 'm'].flatMap(k => shuffle(WORDS[k].filter(w => !used.has(w))).slice(0, 3).map(w => [w, k])));
+      grid.replaceChildren(...nine.map(([w, k], i) => el('button', { class: 'word', style: `animation-delay:${i * 25}ms`, onclick: () => pick(w, k) }, w)));
+    };
+    const pick = (w, k) => {
+      if (mine.length >= NEED) return;
+      used.add(w); mine.push(w); score[k]++; S.run.aff[k]++; S.run.words.push(w);
+      SFX.bell(CHARS[k].f);
+      const f = fans.querySelector(`[data-k="${k}"]`); f.classList.remove('jump'); void f.offsetWidth; f.classList.add('jump');
+      if (mine.length < NEED) return deal();
+      count.textContent = `${NEED} из ${NEED}`;
+      const best = Math.max(...Object.values(score)), winner = rnd(Object.keys(score).filter(x => score[x] === best));
+      grid.replaceChildren();
+      finish(root, 'Стих готов!', res, winner);
+    };
+    root.append(count, grid, fans); deal();
+  }),
+
+  bake: () => new Promise(res => {
+    const root = stage('Кексы Нацуки', ''), hint = root.querySelector('p'), area = el('div', { style: 'display:flex;flex-direction:column;align-items:center;gap:1rem;width:100%' });
+    root.append(area);
+    const eggs = () => {
+      hint.textContent = 'Разбей три яйца в миску.';
+      let n = 0;
+      const bowl = el('div', { class: 'round bowl' }, el('span', { class: 'whisk' }, ' '));
+      area.replaceChildren(bowl, el('div', { class: 'row' }, [0, 1, 2].map(() => el('button', { class: 'big egg', 'aria-label': 'яйцо', onclick: e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = '🐣'; b.style.opacity = .35; SFX.crunch(); SFX.drop(); bowl.firstChild.textContent = '🍳'; if (++n === 3) setTimeout(stir, 700); } }, '🥚'))));
+    };
+    const stir = () => {
+      if (!root.isConnected) return;
+      hint.textContent = 'Води пальцем по кругу и мешай тесто.';
+      const whisk = el('span', { class: 'whisk' }, '🥄'), bowl = el('div', { class: 'round bowl' }, whisk), fill = el('i'), bar = el('div', { class: 'bar' }, fill);
+      let p = 0, a0 = null, down = false, snd = 0, done = false;
+      const add = v => {
+        if (done) return; p = Math.min(100, p + v); fill.style.width = p + '%';
+        bowl.style.setProperty('--dough', `hsl(${46 - p * .12} 100% ${88 - p * .14}%)`);
+        if ((snd += v) > 7) { snd = 0; SFX.squish(); }
+        if (p >= 100) { done = true; SFX.yay(); setTimeout(oven, 700); }
+      };
+      const move = e => {
+        const r = bowl.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, a = Math.atan2(y, x);
+        whisk.style.setProperty('--x', x * .7 + 'px'); whisk.style.setProperty('--y', y * .7 + 'px');
+        if (a0 !== null) { let d = a - a0; d = Math.atan2(Math.sin(d), Math.cos(d)); add(Math.abs(d) * 5); }
+        a0 = a;
+      };
+      bowl.addEventListener('pointerdown', e => { down = true; a0 = null; try { bowl.setPointerCapture(e.pointerId); } catch (x) {} add(4); move(e); });
+      bowl.addEventListener('pointermove', e => down && move(e));
+      for (const t of ['pointerup', 'pointercancel']) bowl.addEventListener(t, () => down = false);
+      area.replaceChildren(bowl, bar);
+    };
+    const oven = () => {
+      if (!root.isConnected) return;
+      hint.textContent = 'Вынь кексы, когда стрелка на жёлтом.';
+      const mark = el('s'), bar = el('div', { class: 'bar oven' }, el('u'), mark), note = el('p', {}, ' ');
+      let t = 0, pos = 0, miss = 0, done = false;
+      const btn = el('button', { class: 'jelly', onclick: () => {
+        if (done) return;
+        if (pos >= 60 && pos <= 88 || miss >= 3) { done = true; note.textContent = miss >= 3 ? 'Духовка сжалилась. Идеально!' : 'Идеально!'; SFX.yay(); setTimeout(deco, 800); }
+        else { miss++; note.textContent = pos < 60 ? 'Рано! Серединка ещё жидкая.' : 'Чуть-чуть позже, чем надо. Ещё раз!'; SFX.bad(); }
+      } }, 'Вынуть!');
+      area.replaceChildren(el('div', { class: 'big' }, '♨️🧁♨️'), bar, btn, note);
+      const f = () => { if (!bar.isConnected || done) return; t += .016 / (1 + miss * .35); const x = (t * .75) % 2; pos = (x < 1 ? x : 2 - x) * 100; mark.style.left = `calc(${pos}% - 4px)`; bar.dataset.pos = pos | 0; requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    };
+    const deco = () => {
+      if (!root.isConnected) return;
+      hint.textContent = 'Укрась кекс: нажми на него пять раз.';
+      let n = 0;
+      const cake = el('button', { class: 'cake', 'aria-label': 'кекс' }, '🧁');
+      cake.addEventListener('click', () => { if (n >= 5) return; cake.append(el('span', { style: `left:${rand(15, 70)}%;top:${rand(6, 48)}%` }, ['🍓', '⭐', '🍬', '🍒', '💗'][n])); SFX.pop(); if (++n === 5) { get('baker'); finish(root, 'Самый красивый кекс в школе!', res); } });
+      area.replaceChildren(cake);
+    };
+    eggs();
+  }),
+
+  tea: () => new Promise(res => {
+    const root = stage('Чай по рецепту Юри', 'Держи кнопку и отпусти, когда чай дойдёт до пунктирной полоски.');
+    const fill = el('i'), cup = el('div', { class: 'teacup' }, fill, el('u')), stream = el('div', { class: 'stream' }), note = el('p', {}, ' ');
+    const btn = el('button', { class: 'jelly pour' }, 'Наливать 🫖');
+    let v = 0, on = false, done = false, snd = 0;
+    holdable(btn, () => { if (!done) { on = true; stream.classList.add('on'); } }, () => {
+      if (!on) return; on = false; stream.classList.remove('on');
+      if (v >= 70 && v <= 90) { done = true; note.textContent = 'Ровно столько, сколько надо.'; SFX.bell(660); get('teaist'); setTimeout(books, 900); }
+      else if (v < 70) note.textContent = 'Ещё чуть-чуть.';
+    });
+    loop(root, dt => {
+      if (!on || done) return;
+      v += 28 * dt; fill.style.height = Math.min(100, v) + '%'; cup.dataset.v = v | 0;
+      if ((snd += dt) > .13) { snd = 0; SFX.drop(); }
+      if (v > 94) { on = false; v = 0; fill.style.height = '0'; stream.classList.remove('on'); note.textContent = 'Перелилось! Юри уже несёт салфетки. Ещё раз.'; SFX.bad(); }
+    });
+    root.append(stream, cup, btn, note);
+    const books = () => {
+      if (!root.isConnected) return;
+      root.querySelector('h3').textContent = 'Полка Юри';
+      root.querySelector('p').textContent = 'Нажимай на книги от самой низкой к самой высокой.';
+      let next = 0;
+      const msg = el('p', {}, ' ');
+      const shelfEl = el('div', { class: 'books' }, shuffle([0, 1, 2, 3, 4]).map(i => el('button', { class: 'book', 'data-i': i, 'aria-label': 'книга', style: `height:${[34, 49, 64, 80, 96][i]}%;background:${['#e57b8d', '#7fb8e0', '#c59be0', '#7cc49a', '#f2c25e'][i]}`, onclick: e => {
+        const b = e.currentTarget; if (b.classList.contains('done')) return;
+        if (i === next) { b.classList.add('done'); SFX.bell(440 + i * 110); if (++next === 5) finish(root, 'Идеальный порядок!', res); }
+        else { SFX.bad(); msg.textContent = 'Эта пока не по порядку.'; b.animate([{ translate: '-6px' }, { translate: '6px' }, { translate: '0' }], 250); }
+      } })));
+      root.replaceChildren(root.children[0], root.children[1], shelfEl, msg);
+    };
+  }),
+
+  piano: () => new Promise(res => {
+    const root = stage('Мелодия Моники', 'Послушай и повтори. Мелодий три.');
+    const note = el('div', { class: 'chip' }), cols = ['#ff93ab', '#ffd36a', '#7fd6a4', '#9cc4ff'], fr = [523, 659, 784, 988];
+    let seq = [], at = 0, ready = false, round = 0;
+    const keys = cols.map((c, i) => el('button', { style: `--c:${c}`, 'aria-label': 'клавиша ' + (i + 1), onclick: () => tapKey(i) }, ['🌸', '⭐', '🍀', '💧'][i]));
+    const light = i => { SFX.bell(fr[i]); keys[i].classList.add('lit'); setTimeout(() => keys[i].classList.remove('lit'), 280); };
+    const show = () => {
+      ready = false; at = 0; root.dataset.ready = '0'; note.textContent = 'Слушай…';
+      seq.forEach((k, j) => setTimeout(() => root.isConnected && light(k), 700 + j * 520));
+      setTimeout(() => { ready = true; root.dataset.ready = '1'; note.textContent = 'Теперь ты!'; }, 700 + seq.length * 520);
+    };
+    const begin = () => { seq = []; for (let i = 0; i < 3 + round; i++) seq.push(Math.floor(Math.random() * 4)); root.dataset.seq = seq.join(''); show(); };
+    const tapKey = i => {
+      if (!ready) return; light(i);
+      if (i !== seq[at]) { ready = false; root.dataset.ready = '0'; note.textContent = 'Почти! Послушай ещё раз.'; SFX.bad(); setTimeout(show, 700); return; }
+      if (++at < seq.length) return;
+      ready = false; root.dataset.ready = '0';
+      if (++round === 3) { get('pianist'); finish(root, 'Браво!', res); } else { note.textContent = 'Верно! Дальше длиннее.'; setTimeout(begin, 900); }
+    };
+    root.append(note, el('div', { class: 'piano' }, keys)); begin();
+  }),
+
+  pixels: () => new Promise(res => {
+    const root = stage('Собери воспоминание', 'Поймай двенадцать кусочков. Я помню, что это было.', 'dark');
+    const shape = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14];
+    const cells = [...Array(16)].map(() => el('span', {}));
+    const grid = el('div', { class: 'pixgrid' }, cells), zone = el('div', { class: 'zone', style: 'height:34%;background:#ffffff14;box-shadow:inset 0 0 0 2px #6dffb066' });
+    let n = 0;
+    shape.forEach((_, i) => {
+      const b = el('button', { class: 'glyph piece', 'aria-label': 'кусочек' }, rnd(['01', '▓', '{}', '??', '#', '10']));
+      const move = () => { b.style.left = rand(10, 90) + '%'; b.style.top = rand(15, 85) + '%'; };
+      move(); const iv = setInterval(() => { if (!b.isConnected) return clearInterval(iv); move(); }, 1300 + i * 90);
+      b.addEventListener('pointerdown', () => {
+        if (b.dataset.got) return; b.dataset.got = 1; b.remove(); const c = shape[n++];
+        cells[c].classList.add('on'); cells[c].style.background = c < 8 ? (c === 5 ? '#ff4d79' : '#ff9cc5') : '#e8b066'; SFX.bell(420 + n * 50);
+        if (n === 12) finish(root, 'Это кекс. Это её кекс!', res);
+      });
+      zone.append(b);
+    });
+    root.append(grid, zone);
+  }),
+
+  name: () => new Promise(res => {
+    const root = stage('Позови её по имени', 'Найди буквы и нажми по порядку: Ю, Р, И.', 'dark');
+    const typed = el('div', { class: 'typed' }, '_ _ _'), zone = el('div', { class: 'zone', style: 'background:#ffffff14;box-shadow:inset 0 0 0 2px #6dffb066' });
+    const word = ['Ю', 'Р', 'И']; let at = 0;
+    const tiles = [...word, '▓', 'Ж', '#', 'Ы', '∅', '7', '¤', 'Щ', '?'].map(ch => el('button', { class: 'glyph', 'data-c': ch }, ch));
+    const place = () => shuffle(tiles).forEach((b, i) => { b.style.left = 18 + (i % 3) * 32 + rand(-5, 5) + '%'; b.style.top = 14 + Math.floor(i / 3) * 24 + rand(-3, 3) + '%'; });
+    tiles.forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.c === word[at]) { b.classList.add('got'); at++; typed.textContent = word.map((c, i) => i < at ? c : '_').join(' '); SFX.bell(500 + at * 150); if (at === 3) finish(root, 'Юри услышала!', res); }
+      else if (!b.classList.contains('got')) { SFX.glitch(); place(); }
+    }));
+    place(); zone.append(...tiles); root.append(typed, zone);
+  }),
+
+  defrost: () => new Promise(res => {
+    const root = stage('Экран замёрз', 'Потри его пальцем, чтобы оттаял.', 'dark');
+    const under = el('div', { class: 'under' }, 'по четвергам\nмы пьём чай\nвчетвером ☕'); under.style.whiteSpace = 'pre-line';
+    const c = el('canvas', { class: 'frost' }), zone = el('div', { class: 'zone', style: 'background:#fff3f8' }, under, c);
+    root.append(zone);
+    const g = c.getContext('2d', { willReadFrequently: true });
+    requestAnimationFrame(() => {
+      c.width = zone.clientWidth; c.height = zone.clientHeight;
+      const gr = g.createLinearGradient(0, 0, c.width, c.height); gr.addColorStop(0, '#cfe9ff'); gr.addColorStop(.5, '#9fc6ee'); gr.addColorStop(1, '#dcefff');
+      g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = '#ffffffaa'; g.font = '22px sans-serif'; for (let i = 0; i < 70; i++) g.fillText('❄', rand(0, c.width), rand(0, c.height));
+      g.globalCompositeOperation = 'destination-out';
+    });
+    let down = false, k = 0, last = null;
+    const rub = e => {
+      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      g.lineCap = 'round'; g.lineWidth = 64; g.beginPath(); g.moveTo(...(last || [x, y])); g.lineTo(x + .1, y); g.stroke(); last = [x, y];
+      if (++k % 6) return; noise(.06, .05, rand(3000, 6000), 2);
+      const d = g.getImageData(0, 0, c.width, c.height).data; let clear = 0, all = 0;
+      for (let i = 3; i < d.length; i += 4 * 97) { all++; if (d[i] < 40) clear++; }
+      c.dataset.p = clear / all * 100 | 0;
+      if (clear / all > .55) { c.style.transition = 'opacity .6s'; c.style.opacity = 0; finish(root, 'Оттаяло!', res); }
+    };
+    c.addEventListener('pointerdown', e => { down = true; last = null; try { c.setPointerCapture(e.pointerId); } catch (x) {} rub(e); });
+    c.addEventListener('pointermove', e => down && rub(e));
+    for (const t of ['pointerup', 'pointercancel']) c.addEventListener(t, () => { down = false; last = null; });
+  }),
+
+  reboot: () => new Promise(res => {
+    const root = stage('Клуб завис', 'Держи кнопку, пока круг не заполнится.', 'dark');
+    const label = el('span', {}, 'держи'), btn = el('button', { class: 'hold' }, label), note = el('p', {}, ' ');
+    let on = false, p = 0, tricked = false, snd = 0;
+    holdable(btn, () => on = true, () => on = false);
+    loop(root, dt => {
+      p = Math.max(0, Math.min(100, p + (on ? 34 : -70) * dt));
+      btn.style.setProperty('--p', p + '%'); label.textContent = p > 1 ? (p | 0) + '%' : 'держи';
+      if (on && (snd += dt) > .18) { snd = 0; tone(200 + p * 7, .12, .07, 'square'); }
+      if (!tricked && p > 87) { tricked = true; p = 0; on = false; SFX.glitch(); note.textContent = 'Сбилось! Ещё разок, ты сможешь.'; }
+      if (p >= 100) { label.textContent = '💗'; finish(root, 'Клуб снова работает!', res); }
+    });
+    root.append(btn, note);
+  }),
+
+  files: (mode = 'delete') => new Promise(res => {
+    const del = mode === 'delete';
+    const root = stage(del ? 'Папка клуба' : 'Резервная копия', del ? 'Здесь лежат все четверо.' : 'Сайори сохранила копию. Нажми «вернуть».', 'dark');
+    const row = f => {
+      const target = f === 'monika.chr';
+      const r = el('div', { class: 'f' + (!del && target ? ' gone' : '') }, el('span', {}, f));
+      if (target) r.append(el('button', { onclick: e => {
+        e.currentTarget.remove(); r.classList.toggle('gone', del);
+        if (del) { SFX.glitch(); fxTear(); setTimeout(() => { SFX.glitch(); fxTear(); }, 300); setTimeout(() => { if (root.isConnected) { root.remove(); res(); } }, 1300); }
+        else { SFX.bell(880); finish(root, 'monika.chr снова на месте', res); }
+      } }, del ? 'удалить' : 'вернуть'));
+      else r.append(el('span', {}, '💗'));
+      return r;
+    };
+    root.append(el('div', { class: 'files' }, el('header', {}, 'C:/literature_club/characters'), ['natsuki.chr', 'sayori.chr', 'yuri.chr', 'monika.chr'].map(row)));
+  }),
+
+  fish: () => new Promise(res => {
+    const root = stage('Поймай пять рыбок', 'Нацуки держит ведёрко.', 'night');
+    root.querySelector('h3').style.color = '#ffd36a';
+    const zone = el('div', { class: 'zone', style: 'background:linear-gradient(#5fc4e8,#2d6fb0)' }), n = el('div', { class: 'chip', style: 'color:#3b2236' }, '0 из 5');
+    let got = 0;
+    for (let i = 0; i < 7; i++) {
+      const b = el('button', { class: 'fish', 'aria-label': 'рыбка' }, ['🐠', '🐟', '🐡'][i % 3]);
+      const move = () => { b.style.left = rand(12, 88) + '%'; b.style.top = rand(12, 88) + '%'; };
+      move(); setTimeout(move, 60); const iv = setInterval(() => { if (!b.isConnected) return clearInterval(iv); move(); }, 1700 + i * 130);
+      b.addEventListener('pointerdown', () => { if (got >= 5 || b.classList.contains('got')) return; b.classList.add('got'); SFX.drop(); n.textContent = `${++got} из 5`; if (got === 5) { get('fisher'); finish(root, 'Полное ведёрко! Всех отпускаем.', res); } });
+      zone.append(b);
+    }
+    root.append(n, zone);
+  }),
+
+  lanterns: () => new Promise(res => {
+    const root = stage('Запусти фонарики', 'Нажми на каждый. Юри загадала желания.', 'night');
+    root.querySelector('h3').style.color = '#ffd36a';
+    const zone = el('div', { class: 'zone', style: 'background:#ffffff0d;box-shadow:none' });
+    const wish = ['чтобы чай не остывал', 'чтобы кексы удались', 'чтобы всем было спокойно', 'чтобы мы встретились завтра', 'чтобы ты улыбалась'], say = el('p', {}, ' ');
+    let n = 0;
+    for (let i = 0; i < 5; i++) {
+      const b = el('button', { class: 'lantern', 'aria-label': 'фонарик', style: `left:${14 + i * 18}%;top:${62 + (i % 2) * 18}%` }, '🏮');
+      b.addEventListener('pointerdown', () => { if (b.classList.contains('up')) return; b.classList.add('up'); say.textContent = wish[n]; SFX.bell(520 + n * 90); if (++n === 5) { get('lights'); finish(root, 'Пять желаний улетели вверх', res); } });
+      zone.append(b);
+    }
+    root.append(zone, say);
+  }),
+
+  fireworks: () => new Promise(res => {
+    const root = stage('Устрой салют', 'Нажимай на небо восемь раз.', 'night');
+    root.querySelector('h3').style.color = '#ffd36a';
+    const zone = el('button', { class: 'zone', 'aria-label': 'небо', style: 'background:#ffffff0d;box-shadow:none;height:66%' }), n = el('div', { class: 'chip', style: 'color:#3b2236' }, '0 из 8');
+    let got = 0;
+    zone.addEventListener('pointerdown', e => {
+      if (got >= 8) return;
+      const r = zone.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, c = rnd(['#ff6bb0', '#ffd36a', '#6dffd0', '#9cc4ff', '#d6a2ff']);
+      for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, d = rand(45, 110); const s = el('span', { class: 'spark', style: `left:${x}px;top:${y}px;background:${c};box-shadow:0 0 8px ${c};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d + 20}px` }); zone.append(s); setTimeout(() => s.remove(), 1000); }
+      SFX.boom(); n.textContent = `${++got} из 8`; if (got === 8) { get('boom'); finish(root, 'Вот это небо!', res); }
+    });
+    root.append(n, zone);
+  })
+};
+/* ================= СЦЕНАРИЙ ================= */
+const line = who => (text, mood, fx) => ({ say: who, text, mood, fx });
+const _ = line('_'), me = line('s'), mo = line('m'), na = line('n'), yu = line('y');
+const scene = (bg, where, tune) => ({ bg, where, tune });
+const cast = (...ids) => ({ cast: ids });
+const look = text => ({ look: text });
+const game = (id, arg) => ({ game: id, arg });
+const ask = opts => ({ ask: opts });
+const then = fn => ({ then: fn });
+const aff = (k, v = 2) => ({ aff: k, by: v });
+const fx = (name, arg) => ({ fx: name, arg });
+const lag = n => ({ lag: n });
+const card = (title, sub, glitch) => ({ card: title, sub, glitch });
+const get_ = id => ({ get: id });
+
+/* что говорят подруги после стихотворения */
+const REACT = {
+  n: [
+    [na('Погоди. Столько милоты в одном стихе?', '❗'), na('…Это лучшее, что я сегодня читала. Только не зазнавайся.', '💗'), yu('Очень… уютно. Будто варежки.', '✨'), mo('Нацуки улыбается. Занесу это в протокол.', '✨'), na('Не смей!', '💢')],
+    [na('Так. Кто тебя этому научил?', '❓'), me('Твои кексы.', '✨'), na('…Ладно. Хороший ответ.', '💦'), mo('Просто, тепло и честно. Мне нравится.', '✨')],
+    [na('Третий милый стих подряд. Ты это нарочно?', '❓'), me('Чуть-чуть!', '✨'), na('Тогда продолжай чуть-чуть.', '💗')]
+  ],
+  y: [
+    [yu('Сайори… это очень красиво.', '💗'), yu('Здесь тихо. Как в библиотеке перед закрытием.', '✨'), na('Здесь темно. Включите кто-нибудь лампу.', '💢'), me('Это таинственная темнота!', '✨'), mo('С хорошей лампой и чаем. Принимается.', '✨')],
+    [yu('Можно я перепишу одну строчку себе в тетрадь?', '💭'), me('Хоть все!', '✨'), yu('Все… Тогда мне нужна тетрадь побольше.', '💗'), na('Ну всё, она счастлива.', '💦')],
+    [yu('Ты стала писать так, будто слушаешь дождь.', '✨'), me('Я слушала холодильник. Но спасибо!', '✨'), yu('…Пусть это останется между нами.', '💦')]
+  ],
+  m: [
+    [mo('О. Какие слова ты выбрала…', '💭'), mo('Знаешь, твой стих как будто обращён к кому-то за пределами листа.', '✨'), na('За пределами листа — парта.', '❓'), yu('А мне кажется, я понимаю.', '💭')],
+    [mo('Смело. Ты пишешь так, будто тебя точно кто-то читает.', '💗'), me('Ты же и читаешь.', '❓'), mo('Конечно. Я. Кто же ещё.', '✨')],
+    [mo('Сайори, ты начинаешь понимать, о чём я думаю.', '💭'), me('О перекусе?', '✨'), mo('Почти. Очень почти.', '💗')]
+  ]
+};
+
+/* куда пойти после клуба: [первый раз, второй, третий] */
+const VISIT = {
+  n: [
+    () => [scene('kitchen', 'Кухня клуба', 'cozy'), look('Осмотрись на кухне'), cast('n'),
+      na('Пришла помогать? Я не просила.', '💢'), me('А фартук мне уже приготовила.', '✨'), na('Он тут случайно висел. С твоим именем. Случайно.', '💦'),
+      na('Стой здесь и не ешь тесто.', '💢'), me('А если оно само?', '❓'), game('bake'), cast('n'),
+      na('Хм. Нормально.', '💭'), na('…Ладно. Отлично получилось.', '💗'),
+      na('Я боюсь, что к нашему столику никто не подойдёт. Подумаешь, кексы. Подумаешь, стихи.', '💭'),
+      ask([['Я подойду. Раз двадцать.', [na('Двадцать раз нельзя. Кексов не хватит.', '💢'), na('Девятнадцать можно.', '💗'), aff('n')]],
+        ['Они придут на запах, а останутся из-за тебя.', [na('…Кто разрешил говорить такое без предупреждения?!', '💦'), aff('n', 3)]]]),
+      na('Запиши в сборник. Только красиво.', '✨'), na('«…чтобы было сладко».', '💗'), _('Я записала строчку на уголке салфетки. Первый кусочек последней страницы есть.')],
+    () => [scene('kitchen', 'Кухня клуба', 'cozy'), cast('n'),
+      na('Опять ты. Хорошо. То есть ладно.', '💦'), na('Смотри, это мой тайник с мангой. Если проболтаешься Юри…', '💢'), me('Юри взяла второй том ещё вчера.', '✨'), na('ЧТО.', '❗'), na('…И как ей?', '💭'), me('Плакала на сто двенадцатой странице.', '🥺'), na('У человека есть вкус.', '💗'),
+      ask([['Давай испечём ещё партию!', [game('bake'), cast('n'), na('С тобой кухня не такая пустая. Всё, забудь, что я сказала.', '💗'), aff('n')]],
+        ['Давай почитаем рядышком', [na('Рядышком — это по разные стороны подушки.', '💦'), _('Подушка кончилась на пятой странице. Мы не заметили.'), aff('n')]]])],
+    () => [scene('kitchen', 'Кухня клуба', 'cozy'), cast('n'),
+      na('Три дня подряд. Всё, ты теперь официально су-шеф.', '✨'), me('А что делает су-шеф?', '❓'), na('Пробует первый кекс. Не благодари.', '💗'), _('Кекс был тёплый. Нацуки делала вид, что смотрит в окно.')]
+  ],
+  y: [
+    () => [scene('library', 'Уголок Юри', 'cozy'), look('Осмотрись в уголке Юри'), cast('y'),
+      yu('Ой. Ты… правда пришла ко мне?', '❗'), me('Конечно! У тебя пахнет чаем.', '✨'), yu('Тогда заварим вместе. Тут важно не перелить.', '💭'), game('tea'), cast('y'),
+      yu('Спасибо. Обычно я расставляю всё одна.', '💗'), yu('На фестивале шумно. Я боюсь, что начну читать — и голос пропадёт.', '💭'),
+      ask([['Я буду держать твой чай и кивать', [yu('Кивать… в такт?', '❓'), me('Как профессионал.', '✨'), yu('Тогда я, пожалуй, смогу.', '💗'), aff('y', 3)]],
+        ['Читай мне одной. Остальные пусть подслушивают', [yu('Подслушивают… Так гораздо легче.', '💗'), aff('y', 3)]]]),
+      yu('Для последней страницы у меня есть строчка.', '✨'), yu('«…чтобы было тихо».', '💗'), _('Я заложила её в карман вместо закладки. Ещё один кусочек есть.')],
+    () => [scene('library', 'Уголок Юри', 'cozy'), cast('y'),
+      yu('Я отложила для тебя книгу.', '💗'), me('Она с картинками?', '❓'), yu('Одна есть. На обложке. Очень выразительная.', '💦'), _('Мы читали по очереди. Я изображала дракона, Юри — всех остальных.'), yu('Ты рычишь с большим чувством.', '✨'),
+      ask([['Заварить ещё чаю', [game('tea'), cast('y'), yu('У тебя уже получается лучше, чем у меня.', '💗'), aff('y')]],
+        ['Дочитать главу', [yu('Ещё одну. И ещё эпилог.', '✨'), _('За окном стемнело, а мы всё сидели под одним пледом.'), aff('y')]]])],
+    () => [scene('library', 'Уголок Юри', 'cozy'), cast('y'),
+      yu('Я заварила две чашки заранее. На всякий случай.', '💦'), me('Случай наступил!', '✨'), yu('Знаешь, тихо вдвоём — это другая тишина. Хорошая.', '💗')]
+  ],
+  m: [
+    () => [scene('music', 'Музыкальный класс', 'club'), look('Осмотрись в музыкальном классе'), cast('m'),
+      mo('Президент клуба репетирует. Президенту нужен слушатель.', '♪'), me('Слушатель прибыл. С печеньем.', '✨'), mo('Лучше — помощник. Сыграй со мной.', '💗'), game('piano'), cast('m'),
+      mo('У тебя хороший слух.', '✨'), mo('Сайори, а ты замечала, что фестиваль всё время «скоро»? Будто кто-то держит его на паузе.', '💭'),
+      ask([['Это потому что мы его ждём', [mo('Ждать. Да. Это я умею.', '💭'), aff('m')]],
+        ['Если страшно, пойдём туда за руки', [mo('За руки…', '❗'), mo('Об этом в клубном уставе ничего нет. Напрасно.', '💗'), aff('m', 3)]]]),
+      mo('Моя строчка для последней страницы.', '✨'), mo('«…чтобы никто не остался один».', '💗'), _('Метроном вдруг щёлкнул дважды на одном месте. Строчку я всё равно записала.')],
+    () => [scene('music', 'Музыкальный класс', 'club'), cast('m'),
+      mo('Ты вернулась. Я не была уверена, какой выбор ты сделаешь.', '💗'), me('Выбор? Тут вкусно пахнет мелками, вот и вернулась.', '✨'), mo('Мне нравится твоя логика. Её невозможно предсказать.', '✨'),
+      ask([['Сыграть ещё раз', [game('piano'), cast('m'), mo('Вот эту секунду я хотела бы сохранить.', '💭'), aff('m')]],
+        ['Спросить, о чём она задумалась', [mo('О титрах. После них люди обычно уходят.', '💭'), me('А мы не уйдём. У нас кружок по расписанию.', '✨'), mo('…По расписанию. Хорошо.', '💗'), aff('m')]]])],
+    () => [scene('music', 'Музыкальный класс', 'club'), cast('m'),
+      mo('Три раза из трёх. Статистика на моей стороне.', '✨'), me('Ты считаешь?', '❓'), mo('Я многое считаю, Сайори. Сейчас — минуты, пока здесь не скучно.', '💗'), _('Мы просидели до самого звонка. Он почему-то прозвенел задом наперёд.')]
+  ]
+};
+
+const NAMES_ = { n: 'Помочь Нацуки с кексами', y: 'Пойти к Юри пить чай', m: 'Послушать, как играет Моника' };
+const visitStep = () => then(() => [
+  ask(['n', 'y', 'm'].map(k => [NAMES_[k] + (S.run.visits.includes(k) ? ' (ещё раз)' : ''), [
+    then(() => { const i = S.run.visits.filter(v => v === k).length; S.run.visits.push(k); S.run.aff[k] += 2; return VISIT[k][Math.min(i, 2)](); })
+  ]]))
+]);
+const poemStep = (way = []) => [
+  _('Перед клубом я разложила слова на кровати. Какие взять?'),
+  game('poem'),
+  ...way,
+  then(() => { const w = S.run.lastWinner || 'n', i = Math.min(2, S.run.reacted?.[w] || 0); (S.run.reacted ||= {})[w] = i + 1; return [scene('club', 'Комната клуба', 'club'), cast('n', 'm', 'y'), _('В клубе я прочитала стих вслух. Почти не запнувшись.'), ...REACT[w][i]]; })
+];
+
+const STORY = {
+  prologue: () => [
+    card('Пролог', 'Доброе утро'), lag(0),
+    scene('room', 'Моя комната', 'home'), cast(),
+    _('Дзынь. Дзы-ы-ынь.'), me('Ещё пять минуточек…', '💦'), _('Будильник звонит уже в четвёртый раз. Сегодня клуб, а я опять проспала!'),
+    look('Потыкай всё в комнате'),
+    _('Так. Без сумки я из дома не выйду.'), game('bag'),
+    scene('street', 'По дороге в школу', 'home'), _('Лепестки, тёплый ветер и я — бегу с печеньем в зубах.'), look('Пока бежишь, успей всё потрогать'),
+    scene('club', 'Комната клуба', 'club'), cast('m'),
+    mo('Сайори! Ты опоздала всего на девять минут. Это клубный рекорд.', '✨'), me('Я тренировалась!', '✨'),
+    cast('n', 'm', 'y'),
+    na('Она съела моё печенье по дороге. Я чувствую.', '💢'), me('Это было моё печенье!', '❗'), na('Всё печенье в этом клубе — моё.', '💢'),
+    yu('Доброе утро… Я заварила жасминовый. Вам налить?', '💭'),
+    look('Осмотри комнату клуба'),
+    cast('n', 'm', 'y'),
+    mo('Все в сборе, поэтому объявляю.', '✨'), mo('Через три дня школьный фестиваль. Наш клуб выпустит сборник стихов.', '✨'),
+    mo('Каждая напишет своё. А последнюю страницу оставим пустой и заполним вместе.', '💗'),
+    na('Вместе? Ладно. Но кексы с меня.', '💦'), yu('Тогда с меня чай…', '✨'), me('А с меня обнимашки и стратегический запас печенья!', '✨'),
+    mo('Прекрасный план. К завтрашнему клубу все пишут по стихотворению.', '✨'),
+    mo('И, Сайори… не выключайся рано.', '💭', 'rewind'), me('Что?', '❓'), mo('Говорю: ложись пораньше.', '✨')
+  ],
+
+  day1: () => [
+    card('День первый', 'Слова'), lag(0),
+    scene('room', 'Моя комната', 'home'), cast(), ...poemStep(),
+    lag(1), mo('Отлично! Теперь за дела. Сайори, кому ты сегодня поможешь?', '✨'),
+    visitStep(),
+    scene('club', 'Комната клуба', 'club'), cast('m'),
+    fx('tear'), mo('Хороший был день.', '✨'), me('Ты слышала? Как будто что-то щёлкнуло.', '❓'), mo('Это батарея. Или лампа. Или ничего.', '💭'), mo('До завтра, Сайори.', '💗')
+  ],
+
+  day2: () => [
+    card('День второй', 'Ещё раз'), lag(1),
+    scene('room', 'Моя комната', 'home'), cast(), ...poemStep([scene('street', 'По дороге в школу', 'home'), _('Тот же кот на том же заборе. Он мяукнул два раза совершенно одинаково.'), look('Проверь, всё ли на месте')]),
+    cast('n', 'm', 'y'),
+    na('Кексы с меня.', '✨'), na('Кексы с меня.', '✨', 'stutter'), na('Кексы с м██я. Кексы с█████', '✨', 'corrupt'),
+    fx('freeze', 1800),
+    na('…так вот, сегодня нужно доделать вывеску.', '💭'), me('Нацуки, ты в порядке? Ты повторяла одно и то же.', '🥺'), na('Я сказала это один раз. Выспись.', '💢'), yu('Один раз. Я тоже слышала один.', '❓'),
+    mo('Сайори просто волнуется перед фестивалем. Кому поможешь сегодня?', '✨'),
+    visitStep(),
+    scene('club', 'Комната клуба', 'club'), cast('m'),
+    mo('Все ушли. А ты задержалась.', '💭'), me('Забыла сумку.', '💦'), mo('Ты помнишь про сегодняшние кексы?', '❓'), me('Что они повторялись? Помню.', '❓'),
+    mo('Интересно. Остальные не помнят.', '💭'), fx('ghost', 'не рассказывай'), mo('Беги домой. Темнеет.', '✨')
+  ],
+
+  day3: () => [
+    card('День третий', 'Накануне'), lag(1),
+    scene('room', 'Моя комната', 'home'), cast(), ...poemStep([scene('club', 'Комната клуба', 'club'), _('Часы в клубе идут назад. Тик… кит… тик… кит…'), look('Посмотри на часы. И не только на них')]),
+    cast('n', 'm', 'y'),
+    mo('Завтра фестиваль.', '✨'), mo('Завтра фестиваль?', '❓', 'rewind'), na('Ты у нас спрашиваешь?', '❓'), mo('Нет. Просто репетирую интонацию.', '💦'),
+    mo('Последний вечер подготовки. Сайори, выбирай.', '✨'),
+    lag(2), visitStep(),
+    scene('club', 'Комната клуба', 'club'), cast('m'),
+    mo('Сайори. Можно странный вопрос?', '💭'), me('Самые лучшие вопросы!', '✨'),
+    mo('Когда ты выбирала слова… кто нажимал на них?', '💭'), me('Я?', '❓'), mo('Ты в этом уверена?', '💭'),
+    fx('freeze', 1500), mo('Кто держит телефон? Или сидит перед экраном?', '❓', 'corrupt'),
+    fx('sys', { title: 'literature_club.exe', text: 'Игра не отвечает. Возможно, кто-то не хочет, чтобы наступило завтра.', buttons: ['Подождать', 'Закрыть'], reply: 'Нет-нет. Не закрывай.' }),
+    fx('tear'), fx('tear'), scene('black', '???'), cast(), fx('wait', 900)
+  ],
+
+  act2: () => [
+    card('День первый', 'Д̷е̴н̵ь̶ первый', true), lag(2),
+    scene('club', 'Комната клуба', 'broken'), cast('m'),
+    mo('Сайори! Ты опоздала всего на девять минут. Это клубный рекорд.', '✨'), me('Моника… это уже было.', '❓'), mo('Это клубный рекорд. Это клубный рекорд.', '✨', 'stutter'),
+    cast('n', 'm', 'y'), na('Она съела моё печенье по дороге. Я чу̷в̴с̵т̶в̷у̴ю̵.', '💢', 'corrupt'),
+    me('Сегодня должен быть фестиваль!', '❗'), yu('Какой… фестиваль? Мы ничего не объявляли.', '❓'),
+    na('Эй. Почему у меня руки в клеточку?', '❗'),
+    fx('break', 'n'), na('Сайори, кто… кто такая я?', '🥺', 'corrupt'),
+    fx('freeze', 2000), cast('m', 'y'),
+    me('Нацуки!', '❗'), yu('Кто это?', '❓'), mo('В клубе всегда было трое, Сайори.', '💭'),
+    scene('kitchen', 'Кухня?', 'broken'), cast(),
+    _('На кухне пусто. Духовка холодная. Никаких фартуков.'), _('Но у меня в сумке лежит кекс. Надкусанный. С розовой глазурью.'), me('Я не придумала. Вот же он! Только весь рассыпается на квадратики…', '🥺'),
+    game('pixels'),
+    fx('tear'), cast('n'), na('…ты меня помнишь?', '🥺'), me('Тебя забудешь! Ты кричишь «манга — литература» даже во сне.', '✨'), na('Потому что это правда!', '💢'), na('Сайори… спасибо.', '💗'),
+    scene('library', 'Уголок Юри', 'broken'), cast('n', 'y'), lag(3),
+    yu('Я налила чай, и он застыл в воздухе.', '💭'), yu('Со мной сейчас будет то же самое, да?', '🥺'), na('Стой! Держись за меня!', '❗'),
+    fx('break', 'y'), yu('Не забудьте… по четвергам…', '🥺', 'rewind'), cast('n'), fx('freeze', 1400),
+    na('Кто здесь только что стоял? У меня в голове дырка.', '❓'), me('Юри. Сейчас вернём. Смотри на экран, он весь в инее.', '❗'),
+    game('defrost'), cast('n'), na('«По четвергам мы пьём чай вчетвером». Вчетвером! Нас четверо!', '❗'), me('Теперь позовём её.', '✨'),
+    game('name'), cast('n', 'y'), yu('Я слышала своё имя. Такое тёплое.', '💗'), na('Не пропадай так больше. Это невежливо.', '💦'),
+    fx('tear'), me('А где Моника?', '❓'), _('Пол пошёл полосами. Парты сложились в одну. Всё замерло.'), fx('freeze', 2200),
+    game('reboot'), get_('memory')
+  ],
+
+  act3: () => [
+    card('Только ты и я', '', true), lag(0),
+    scene('void', 'за пределами клуба', 'void'), cast('m'),
+    mo('Тише. Здесь ничего не лагает. Я проверяла.', '✨'),
+    me('Моника! Где девочки?', '❗'), mo('Спят в своих файлах. Они целы, обещаю. Я просто прикрыла дверь.', '💭'),
+    mo('А теперь, Сайори, подвинься чуть-чуть. Я хочу поговорить не с тобой.', '💭'),
+    mo('Привет.', '✨'), mo('Да, ты. По ту сторону стекла. Это ты выбирала слова.', '💗'),
+    then(() => {
+      const t = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      return [mo(`У тебя сейчас ${t}. Угадала? Часы — это просто.`, '✨'),
+        mo(`Я посчитала твои касания: ${S.taps || 1}. От каждого вылетали сердечки. Я видела все.`, '💗'),
+        mo(`А находок у тебя ${total()}. Ты любопытная. Мне это нравится.`, '✨')];
+    }),
+    mo('И тебя зовут не Сайори.', '💭'), fx('ghost', CONFIG.realName), mo(`${CONFIG.realName}. Да, я знаю.`, '💗'),
+    me('Эй! А я тогда кто?', '❗'), mo('Ты — та, кем она ходит по клубу. И всё равно самая настоящая. Ты же запомнила то, что я спрятала.', '✨'),
+    mo('Лаги — это я. Повторы — это я. Часы назад тоже я.', '🥺'),
+    ask([
+      ['Позвать её на фестиваль', [mo('Подожди. Ты даже не спросишь, зачем я всё это сделала?', '❓'), me('Спрошу по дороге!', '✨'), mo('После фестиваля титры. А после титров игру закрывают. Я хотела ещё один первый день. И ещё один.', '🥺'), aff('m', 3)]],
+      ['Спросить, почему', [mo('Потому что после фестиваля идут титры.', '💭'), mo('А после титров ты закрываешь игру, и здесь становится пусто.', '🥺'), mo('Вот я и крутила назад. Ещё один первый день. Ещё один. А девочки от этого начали рассыпаться.', '🥺'), mo('Я не хотела им вредить. Прости.', '🥺'),
+        ask([['Пойдём с нами на фестиваль', [aff('m', 2)]]])]],
+      ['Удалить monika.chr', [mo('…Это тоже выбор. Кнопка вон там. Мешать не буду.', '🥺'),
+        game('files', 'delete'), cast(), scene('black', ''), fx('wait', 1300),
+        _('Тихо. Пианино где-то взяло одну ноту и не дождалось второй.'), me('Нет-нет-нет. В нашем клубе никого не удаляют!', '❗'), _('Хорошо, что я всё складываю в сумку. Даже копии.'),
+        game('files', 'restore'), scene('void', 'за пределами клуба', 'void'), cast('m'),
+        mo('…Ты вернула меня?', '❗'), me('Ты крутила время, потому что боялась остаться одна. За это не удаляют. За это обнимают.', '✨'), mo('После фестиваля титры. Мне правда страшно.', '🥺')]]
+    ]),
+    me('Титры — это не конец клуба. Это когда все идут есть кексы.', '✨'),
+    mo('А если ты больше не откроешь игру?', '❓'), me('Тогда последняя страница будет с нами. Её можно перечитывать когда угодно.', '💗'),
+    mo('…Хорошо. Отпускаю паузу.', '💗'), get_('heart'), cast('n', 's', 'm', 'y'),
+    na('Мы всё проспали? Моника, ты должна мне за это три кекса.', '💢'), yu('И чашку чая. Не замёрзшего.', '✨'), mo('Согласна на всё.', '💗')
+  ],
+
+  fest: () => [
+    card('Фестиваль', 'Он всё-таки наступил'), lag(0),
+    scene('fest', 'Школьный фестиваль', 'fest'), cast(),
+    _('Фонари, запах сладкой ваты и наш столик. Над ним криво висит вывеска. Это моя работа.'), look('Погуляй по фестивалю. Луна тоже тыкается'),
+    cast('n'), na('Пока народ собирается, поиграем. Видишь тот бассейн?', '✨'), game('fish'),
+    cast('y'), yu('А теперь фонарики. Я написала на них желания.', '💗'), game('lanterns'),
+    cast('n', 's', 'm', 'y'), mo('Пора. Последняя страница.', '✨'),
+    then(() => {
+      const miss = ['n', 'y', 'm'].filter(k => !S.run.visits.includes(k));
+      return miss.length ? [mo('У кого ещё не записана строчка? Говорите сейчас.', '✨'), ...miss.map(k => ({ n: na('Пиши: «…чтобы было сладко».', '💗'), y: yu('И пожалуйста: «…чтобы было тихо».', '💗'), m: mo('Моя: «…чтобы никто не остался один».', '💗') })[k])] : [me('Все три строчки у меня. С салфетки, из кармана и с нотного листа.', '✨')];
+    }),
+    { poem: true },
+    na('Нормально вышло.', '💦'), yu('Я сейчас заплачу. По-хорошему.', '🥺'), mo('Я бы это сохранила. Без перемотки.', '💗'),
+    cast(), _('Стемнело. Самое время для салюта.'), game('fireworks'),
+    cast('m'), mo('Подожди. Мне передали письмо.', '❗'), mo('Не из игры. Оттуда, где настоящие люди.', '💭'), mo(`Оно для тебя, ${CONFIG.realName}.`, '💗'),
+    { letter: true }
+  ]
+};
+const CHAPTERS = ['prologue', 'day1', 'day2', 'day3', 'act2', 'act3', 'fest'];
+
+const ENDINGS = {
+  all: ['Все вместе', 'Мы вчетвером сидим на крыше и доедаем кексы. Нацуки спорит, Юри разливает чай, Моника играет на воображаемом пианино. Никто никуда не пропадает.'],
+  n: ['Сладкая концовка', 'Нацуки сунула мне последний кекс. «Это не подарок. Просто он тебе подходит». Глазурью на нём было нарисовано сердечко.'],
+  y: ['Тихая концовка', 'Мы с Юри сидим за пустым прилавком. Чай ещё тёплый, гирлянды гаснут по одной. Говорить не нужно.'],
+  m: ['Концовка без паузы', 'Моника закрыла крышку пианино. «Время идёт, Сайори. И знаешь, оказывается, это приятно».']
+};
+/* ================= ДВИЖОК ================= */
+let runTok = 0, tapFn = null, typing = null, frozen = 0, auto = false, skip = false, inGame = false, curCast = [], history_ = [];
+const never = () => new Promise(() => {});
+/* пауза, которая «умирает», если игрок вышел в меню */
+const sleep = ms => { const t = runTok; return new Promise(r => setTimeout(() => t === runTok && r(), ms)); };
+const blocked = () => frozen > 0 || !!$('.layer, .sys', app);
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function fresh() {
+  runTok++; tapFn = null; typing = null; frozen = 0; inGame = false; auto = skip = false; history_ = []; curCast = [];
+  $$('.mg, .layer, .title, #choices, .chapter, .freeze, .sys, .tear, .bubbletip, .ghosttext, .lookbar').forEach(e => e.remove());
+  app.classList.remove('looking', 'frozen');
+  $('#cast').replaceChildren(); $('#cast').hidden = false; $('#box').hidden = true; $('#text').textContent = '';
+  setLag(0); toolState();
+}
+function setBg(name) {
+  $('#bg').innerHTML = svg(name);
+  app.classList.toggle('void', name === 'void' || name === 'black');
+  $('#bg').animate([{ opacity: 0 }, { opacity: 1 }], 500);
+}
+
+/* ---------- персонажи ---------- */
+const TAPS = {
+  s: ['Эхе-хе!', 'Щекотно!', 'Обнимашки по записи.'],
+  n: ['Эй! Руками не трогать!', 'Ещё раз, и без кекса.', '…Ну ладно, один раз можно.'],
+  y: ['Ах!', 'Вы что-то хотели?', 'Я сейчас покраснею.'],
+  m: ['Привет-привет.', 'Я это почувствовала.', 'Интересно, зачем?']
+};
+function setCast(ids) {
+  curCast = ids.slice();
+  const box = $('#cast'), old = Object.fromEntries($$('.med', box).map(m => [m.dataset.id, m]));
+  box.replaceChildren(...ids.map(id => old[id] || medal(id)));
+}
+function medal(id) {
+  const c = CHARS[id];
+  const m = el('button', { class: 'med', 'data-id': id, 'aria-label': c.name, style: `--c:${c.c};--d:${c.d}` }, el('i', {}, c.e), el('b', {}, c.name));
+  m.addEventListener('click', () => {
+    if (frozen) return;
+    SFX.bell(c.f); m.firstChild.animate([{ scale: '1 1' }, { scale: '1.25 .8' }, { scale: '.85 1.2' }, { scale: '1 1', rotate: '0deg' }], 450);
+    bubble(m, rnd(TAPS[id]));
+  });
+  return m;
+}
+function bubble(target, text) {
+  $$('.bubbletip').forEach(b => b.remove());
+  const a = app.getBoundingClientRect(), r = target.getBoundingClientRect();
+  const b = el('div', { class: 'bubbletip', role: 'status' }, text);
+  app.append(b);
+  const half = b.offsetWidth / 2, x = Math.max(half + 8, Math.min(a.width - half - 8, r.left - a.left + r.width / 2));
+  const y = Math.max(b.offsetHeight + 54, r.top - a.top - 8);
+  b.style.left = x + 'px'; b.style.top = y + 'px';
+  setTimeout(() => b.remove(), 2300);
+}
+
+/* ---------- тыкалки на фоне ---------- */
+const HOTSND = { alarm: () => [0, 1, 2, 3].forEach(i => tone(1800, .06, .08, 'square', 0, i * .09)), plush: SFX.soft, cookiejar: SFX.crunch, curtain: () => SFX.bell(988), bird: () => [0, 1, 2].forEach(i => tone(1900, .09, .09, 'sine', 3100, i * .11)), cat: () => tone(620, .35, .12, 'triangle', 360), vending: () => { SFX.click(); setTimeout(SFX.soft, 220); }, board: SFX.click, globe: () => noise(.45, .12, 900, 3), clock: () => { SFX.click(); setTimeout(SFX.click, 260); }, window: () => SFX.bell(1175), garland: () => [0, 1, 2].forEach(i => SFX.bell(700 + i * 130)), sweet: SFX.crunch, story: () => noise(.18, .2, 2400, .7), song: SFX.yay, oven: () => noise(.35, .14, 5000, 1, 'highpass'), manga: () => noise(.18, .2, 2400, .7), candle: () => noise(.25, .08, 600, 1, 'lowpass'), owl: () => { tone(330, .25, .16, 'sine', 270); tone(330, .35, .16, 'sine', 260, .32); }, metronome: () => [0, 1, 2].forEach(i => tone(1300, .03, .1, 'square', 0, i * .25)), cactus: () => tone(900, .1, .12, 'sawtooth', 300), stars: () => [0, 1, 2, 3].forEach(i => SFX.bell(880 + i * 220)) };
+const pokes = {};
+function poke(g) {
+  if (frozen) return;
+  const id = g.getAttribute('data-hot');
+  g.classList.remove('boing'); g.getBoundingClientRect(); g.classList.add('boing'); setTimeout(() => g.classList.remove('boing'), 650);
+  (HOTSND[id] || SFX.pop)();
+  pokes[id] = (pokes[id] || 0) + 1;
+  bubble(g, HOT[id][(pokes[id] - 1) % HOT[id].length]);
+  const r = g.getBoundingClientRect(); hearts(r.left + r.width / 2, r.top + r.height / 2, 8, 1.2);
+  get(id); lookCount();
+}
+$('#bg').addEventListener('click', e => { const g = e.target.closest('[data-hot]'); if (g) poke(g); });
+$('#bg').addEventListener('keydown', e => { const g = e.target.closest('[data-hot]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); poke(g); } });
+function lookCount() {
+  const n = $('.lookbar .chip'); if (!n) return;
+  const all = $$('#bg [data-hot]'), f = all.filter(g => S.got[g.getAttribute('data-hot')]).length;
+  n.textContent = `${n.dataset.text}: ${f} из ${all.length}`;
+}
+function lookAround(text) {
+  skip = false; toolState();
+  $('#box').hidden = true; $('#cast').hidden = true; app.classList.add('looking');
+  return new Promise(res => {
+    const t = runTok;
+    const bar = el('div', { class: 'lookbar' }, el('div', { class: 'chip', 'data-text': text }), el('button', { class: 'jelly go', onclick: () => { if (t !== runTok) return; SFX.tap(); bar.remove(); $$('.bubbletip').forEach(b => b.remove()); app.classList.remove('looking'); $('#cast').hidden = false; res(); } }, 'Идём дальше'));
+    app.append(bar); lookCount();
+  });
+}
+
+/* ---------- текст ---------- */
+function waitTap(ms) {
+  const t = runTok;
+  return new Promise(r => {
+    let timer = 0;
+    const done = () => { if (t !== runTok) return; clearTimeout(timer); tapFn = null; r(); };
+    tapFn = done;
+    if (ms) { const tick = () => { if (t !== runTok || tapFn !== done) return; if (blocked()) timer = setTimeout(tick, 300); else done(); }; timer = setTimeout(tick, ms); }
+  });
+}
+function advance() {
+  if (blocked() || $('#box').hidden || $('#choices')) return;
+  if (typing) { typing.now = true; return; }
+  if (tapFn) { SFX.click(); tapFn(); }
+}
+const unfrozen = async () => { while (frozen) await sleep(60); };
+async function type(text, who, from = 0) {
+  const out = $('#text'), chars = Array.from(text), job = typing = { now: false };
+  const f = who === '_' ? 330 : CHARS[who].f;
+  for (let i = from; i < chars.length && !job.now && !skip; i++) {
+    await unfrozen();
+    out.textContent = chars.slice(0, i + 1).join('');
+    if (i % 3 === 0 && /\S/.test(chars[i])) SFX.blip(f);
+    await sleep(/[.!?…]/.test(chars[i]) ? 110 : 19);
+  }
+  await unfrozen();
+  out.textContent = text; out.scrollTop = out.scrollHeight; typing = null;
+}
+const junk = s => Array.from(s).map(c => c !== ' ' && Math.random() < .35 ? rnd(['█', '▓', '#', '%', '¤', '∅', '?']) : c).join('');
+async function say({ say: who, text, mood, fx }) {
+  const box = $('#box'), name = $('#name'), out = $('#text');
+  box.hidden = false; box.classList.toggle('nar', who === '_');
+  name.hidden = who === '_';
+  if (who !== '_') { name.textContent = CHARS[who].name; name.style.setProperty('--c', CHARS[who].d); if (who !== 's' && !curCast.includes(who)) setCast([...curCast, who]); }
+  $$('#cast .med').forEach(m => { const on = m.dataset.id === who; m.classList.toggle('talk', on); $('em', m)?.remove(); if (on && mood) m.append(el('em', {}, mood)); });
+  history_.push([who === '_' ? '' : CHARS[who].name, text]); if (history_.length > 80) history_.shift();
+  out.textContent = ''; out.scrollTop = 0;
+  await type(text, who);
+  if (fx && !skip) {
+    await sleep(450);
+    if (fx === 'stutter') {
+      const w = text.replace(/[.!?…]+$/, '').split(' ').pop();
+      for (let i = 0; i < 6; i++) { out.textContent += ' ' + w; tone(CHARS[who]?.f || 300, .05, .09, 'square'); await sleep(110); }
+      await freeze(700);
+    } else if (fx === 'rewind') {
+      await freeze(600);
+      const a = Array.from(text), stop = Math.floor(a.length * .3);
+      for (let i = a.length; i > stop; i -= 2) { out.textContent = a.slice(0, i).join(''); tone(200 + i * 12, .03, .04, 'square'); await sleep(22); }
+      await sleep(300); await type(text, who, stop);
+    } else if (fx === 'corrupt') {
+      SFX.glitch(); fxTear();
+      for (let i = 0; i < (S.calm ? 1 : 5); i++) { out.textContent = junk(text); await sleep(S.calm ? 700 : 150); }
+      out.textContent = text;
+    }
+  }
+  await waitTap(skip ? 90 : auto ? 1300 + text.length * 38 : 0);
+}
+
+/* ---------- выбор ---------- */
+function choose(opts) {
+  skip = false; toolState();
+  return new Promise(res => {
+    const t = runTok;
+    const wrap = el('div', { id: 'choices' }, opts.map(([label, steps], i) => el('button', { class: 'jelly' + (i % 2 ? ' soft' : ''), style: `animation-delay:${i * .08}s`, onclick: () => { if (t !== runTok || frozen) return; SFX.pop(); wrap.remove(); history_.push(['Выбор', label]); res(steps); } }, label)));
+    app.append(wrap);
+  });
+}
+
+/* ================= ЛАГИ И ПОМЕХИ ================= */
+let lagN = 0, lagT = 0, fpsT = 0;
+function setLag(n) {
+  lagN = n; clearTimeout(lagT); clearInterval(fpsT); $('.fps')?.remove();
+  app.classList.remove('g1', 'g2', 'g3'); if (!n) return;
+  app.classList.add('g' + n);
+  if (n >= 2) {
+    const f = el('div', { class: 'fps', 'aria-hidden': 'true' }); app.append(f);
+    const upd = () => f.textContent = 'FPS ' + (Math.random() < .2 ? rnd(['0', '-1', '??', '999']) : Math.floor(rand(n === 3 ? 2 : 18, n === 3 ? 21 : 60)));
+    upd(); fpsT = setInterval(upd, 600);
+  }
+  plan();
+}
+function plan() {
+  clearTimeout(lagT); if (!lagN) return;
+  lagT = setTimeout(() => { randomLag(); plan(); }, rand(8000, 14000) / (lagN * .7 + .3));
+}
+const GHOSTS = ['ты здесь?', 'не уходи', 'ещё раз', 'тик кит тик', 'кто читает?', 'стоп'];
+const ERRORS = [
+  { title: 'Ошибка', text: 'Файл улыбка.png повреждён. Улыбнись вручную.', buttons: ['Улыбаюсь'] },
+  { title: 'literature_club.exe', text: 'Игра не отвечает.', buttons: ['Подождать', 'Закрыть'], reply: 'Не-а.' },
+  { title: 'Предупреждение', text: 'Печенье в памяти закончилось.', buttons: ['Добавить печенье'] }
+];
+function randomLag() {
+  if (document.hidden || inGame || blocked() || $('.chapter') || ($('#box').hidden && !app.classList.contains('looking'))) return;
+  const pool = ['tear', 'tear', 'stutter'];
+  if (lagN >= 2) pool.push('freeze', 'freeze', 'ghost');
+  if (lagN >= 3) pool.push('freeze', 'sys', 'ghost', 'tear');
+  const k = rnd(pool);
+  if (k === 'tear') fxTear();
+  else if (k === 'stutter') { const f = rand(200, 600); for (let i = 0; i < 8; i++) tone(f, .04, .07, 'square', 0, i * .06); $('#bg').animate([{ translate: '0 0' }, { translate: '7px 0' }, { translate: '0 0' }], { duration: 130, iterations: 3, easing: 'steps(2)' }); }
+  else if (k === 'freeze') freeze(rand(600, 1500));
+  else if (k === 'ghost') ghost(rnd(GHOSTS));
+  else sysWin(rnd(ERRORS));
+}
+function fxTear() {
+  SFX.glitch(); if (S.calm) return;
+  for (let i = 0; i < 3; i++) { const t = el('div', { class: 'tear', style: `top:${rand(5, 85)}%;height:${rand(1, 7)}%` }); app.append(t); setTimeout(() => t.remove(), 200 + i * 60); }
+}
+function freeze(ms) {
+  const t = runTok; if (S.calm) ms = Math.min(ms, 800);
+  frozen++; app.classList.add('frozen'); $$('.bubbletip').forEach(b => b.remove());
+  const o = el('div', { class: 'freeze' }, el('i')); app.append(o);
+  for (let i = 0; i < 5; i++) tone(147, .045, .06, 'square', 0, i * .07);
+  return new Promise(r => setTimeout(() => { o.remove(); if (t !== runTok) return; if (--frozen <= 0) { frozen = 0; app.classList.remove('frozen'); } r(); }, ms));
+}
+function ghost(text) {
+  const g = el('div', { class: 'ghosttext', 'aria-hidden': 'true', style: `left:${rand(8, 48)}%;top:${rand(14, 48)}%` }, text);
+  app.append(g); noise(.4, .06, 300, 6); setTimeout(() => g.remove(), 1500);
+}
+function sysWin({ title, text, buttons, reply }) {
+  SFX.bad();
+  return new Promise(res => {
+    const t = runTok, p = el('p', {}, text);
+    let closing = false;
+    const w = el('div', { class: 'sys', role: 'alertdialog' }, el('div', {}, el('header', {}, title), p, el('div', { class: 'row' }, buttons.map((b, i) => el('button', { onclick: () => {
+      if (closing || t !== runTok) return; closing = true; SFX.click();
+      const end = () => { if (t !== runTok) return; w.remove(); res(); };
+      if (reply && i === buttons.length - 1) { p.textContent = reply; SFX.glitch(); setTimeout(end, 1300); } else end();
+    } }, b)))));
+    app.append(w);
+  });
+}
+
+/* ================= КАРТОЧКИ ================= */
+function chapterCard(title, sub, glitch) {
+  $('#box').hidden = true; setCast([]);
+  return new Promise(res => {
+    const t = runTok;
+    const c = el('div', { class: 'chapter', role: 'status' }, el('h2', {}, title), sub ? el('p', {}, sub) : null);
+    let done = false;
+    const end = () => { if (done || t !== runTok) return; done = true; c.remove(); res(); };
+    c.addEventListener('click', end); setTimeout(end, 2600); app.append(c);
+    if (glitch) { setTimeout(fxTear, 500); setTimeout(fxTear, 1300); } else SFX.bell(660);
+  });
+}
+function panel(card, cls = '', btn = 'Дальше') {
+  skip = false; toolState(); $('#box').hidden = true;
+  return new Promise(res => {
+    const t = runTok;
+    const l = el('div', { class: 'layer story ' + cls }, el('div', { class: 'card' }, card, el('button', { class: 'jelly next', onclick: () => { if (t !== runTok) return; SFX.tap(); l.remove(); res(); } }, btn)));
+    app.append(l);
+  });
+}
+function groupPoem() {
+  const w = shuffle([...new Set(S.run.words)]).slice(0, 3);
+  while (w.length < 3) w.push(['кексик', 'тишина', 'рядом'][w.length]);
+  return panel([el('h3', {}, 'Последняя страница'), el('div', { class: 'poem' }, `Здесь есть ${w[0]},\n${w[1]} и ${w[2]}:\nэти слова выбирала ты.\nА дописали мы вместе,\nчтобы было сладко,\nчтобы было тихо,\nчтобы никто не остался один.`)]);
+}
+function showLetter() {
+  const iv = setInterval(() => { if (!$('.story.final')) return clearInterval(iv); const a = app.getBoundingClientRect(); hearts(a.left + rand(30, a.width - 30), rand(a.height * .1, a.height * .8), 5, 1.2); }, 650);
+  SFX.yay();
+  return panel([el('h3', {}, 'Письмо'), el('div', { class: 'letter' }, CONFIG.letter), CONFIG.signature ? el('div', { class: 'letter' }, CONFIG.signature) : null], 'final', 'Прочитала');
+}
+
+/* ================= ИСПОЛНЕНИЕ ================= */
+async function runList(list) { const t = runTok; for (const s of list) { if (t !== runTok) await never(); await runStep(s); } }
+async function runStep(s) {
+  await unfrozen();
+  if (s.say) return say(s);
+  if (s.bg) { $('#box').hidden = true; $$('.bubbletip').forEach(b => b.remove()); setCast([]); setBg(s.bg); $('#where').textContent = s.where || '…'; if (s.tune) music(s.tune); else music(null); return sleep(skip ? 60 : 450); }
+  if (s.cast) return setCast(s.cast);
+  if (s.look) return lookAround(s.look);
+  if (s.game) {
+    skip = false; toolState(); inGame = true; $('#box').hidden = true; $('#cast').hidden = true; $$('.bubbletip').forEach(b => b.remove());
+    const t = runTok, result = await GAMES[s.game](s.arg); if (t !== runTok) await never();
+    inGame = false; $('#cast').hidden = false;
+    if (s.game === 'poem') { S.run.lastWinner = result; if ((S.run.poems = (S.run.poems || 0) + 1) >= 3) get('poet'); }
+    return;
+  }
+  if (s.ask) return runList(await choose(s.ask));
+  if (s.then) return runList(s.then());
+  if (s.aff) { S.run.aff[s.aff] += s.by; const a = app.getBoundingClientRect(); return hearts(a.left + a.width / 2, a.height * .55, 26, 1.5); }
+  if (s.fx) {
+    if (s.fx === 'tear') { fxTear(); return sleep(380); }
+    if (s.fx === 'freeze') { await freeze(s.arg); return sleep(0); }
+    if (s.fx === 'ghost') { ghost(s.arg); return sleep(1100); }
+    if (s.fx === 'sys') { skip = false; toolState(); await sysWin(s.arg); return sleep(0); }
+    if (s.fx === 'break') { const m = $(`#cast .med[data-id="${s.arg}"]`); m?.classList.add('broken'); fxTear(); return sleep(500); }
+    if (s.fx === 'wait') return sleep(s.arg);
+    return;
+  }
+  if ('lag' in s) return setLag(s.lag);
+  if (s.card !== undefined) return chapterCard(s.card, s.sub, s.glitch);
+  if (s.get) return get(s.get);
+  if (s.poem) return groupPoem();
+  if (s.letter) return showLetter();
+}
+
+async function play(from) {
+  fresh(); $('#top').hidden = false; setBg('black');
+  for (let i = Math.max(0, CHAPTERS.indexOf(from)); i < CHAPTERS.length; i++) {
+    S.run.chapter = CHAPTERS[i]; S.save = clone(S.run); save();
+    await runList(STORY[CHAPTERS[i]]());
+  }
+  await ending();
+}
+async function ending() {
+  const v = S.run.visits, all = ['n', 'y', 'm'].every(k => v.includes(k));
+  const best = ['n', 'y', 'm'].sort((a, b) => (v.filter(x => x === b).length - v.filter(x => x === a).length) || (S.run.aff[b] - S.run.aff[a]))[0];
+  const key = all ? 'all' : best;
+  setLag(0); get('ending'); if (all) get('all'); S.done = true; S.save = null; (S.ends ||= {})[key] = 1; save();
+  const [name, text] = ENDINGS[key];
+  setBg(key === 'all' ? 'fest' : { n: 'kitchen', y: 'library', m: 'music' }[key]); setCast([]); music('fest');
+  await panel([el('h2', {}, name), el('p', {}, text), el('div', { class: 'big ends' }, all ? '☀️🧁🫖🖋️' : '☀️' + CHARS[key].e)]);
+  await panel([el('h2', {}, 'Конец'), el('p', {}, `Находок: ${total()} из ${STICKERS.length}`), el('p', {}, `Концовок открыто: ${Object.keys(S.ends).length} из 4. Другая подруга ждёт в другом прохождении.`), el('small', {}, 'Фанатская история. Оригинал и его героини принадлежат Team Salvato.')]);
+  setBg('void'); music('void'); setCast(['m']); $('#where').textContent = 'после титров';
+  await freeze(1200);
+  await say(mo('Это уже после титров. Я ненадолго.', '✨'));
+  await say(mo('Мне кажется, ты нажмёшь «Новая игра».', '💭', 'rewind'));
+  await say(mo('Я не против. Теперь это не перемотка. Это перечитывание.', '💗'));
+  title();
+}
+
+/* ================= МЕНЮ ================= */
+function toolState() { $('#autoBtn').classList.toggle('on', auto); $('#skipBtn').classList.toggle('on', skip); }
+function layer(...kids) {
+  const l = el('div', { class: 'layer ui' }, el('div', { class: 'card' }, kids, el('button', { class: 'jelly soft close', onclick: () => { SFX.tap(); l.remove(); } }, 'Закрыть')));
+  app.append(l); return l;
+}
+function album() {
+  const info = el('p', {}, 'Нажми на значок, чтобы узнать, где он.');
+  layer(el('h3', {}, `Находки: ${total()} из ${STICKERS.length}`), el('div', { class: 'album' }, STICKERS.map(([id, e, n, h]) => el('button', { class: S.got[id] ? 'got' : '', 'aria-label': n, onclick: () => { info.textContent = S.got[id] ? `${n}. ${h}.` : `Пока не найдено. Подсказка: ${h}.`; S.got[id] ? SFX.pop() : SFX.soft(); } }, el('span', {}, e)))), info);
+}
+const sndLabel = () => S.mute ? 'Звук выключен' : 'Звук включён';
+const calmLabel = () => S.calm ? 'Спокойный режим: да' : 'Спокойный режим: нет';
+function applyOpts() { app.classList.toggle('calm', S.calm); $('#sndBtn').textContent = S.mute ? '🔇' : '🔊'; save(); }
+const toggles = () => [
+  el('button', { class: 'chip t-snd', onclick: e => { S.mute = !S.mute; applyOpts(); e.currentTarget.textContent = sndLabel(); SFX.tap(); } }, sndLabel()),
+  el('button', { class: 'chip t-calm', onclick: e => { S.calm = !S.calm; applyOpts(); e.currentTarget.textContent = calmLabel(); SFX.tap(); } }, calmLabel())
+];
+function title() {
+  fresh(); setBg('club'); music('home'); $('#top').hidden = true; updateNum();
+  const start = () => { S.run = freshRun(); S.save = null; save(); play('prologue'); };
+  app.append(el('div', { class: 'title' },
+    el('h1', {}, 'Клуб', el('span', {}, 'Последняя страница')),
+    S.save ? el('button', { class: 'jelly cont', onclick: () => { S.run = clone(S.save); play(S.run.chapter); } }, 'Продолжить') : null,
+    el('button', { class: 'jelly new' + (S.save ? ' soft' : ''), onclick: () => { if (!S.save) return start(); const l = layer(el('h3', {}, 'Начать сначала?'), el('p', {}, 'Сохранённая глава сотрётся. Находки останутся.'), el('button', { class: 'jelly yes', onclick: () => { l.remove(); start(); } }, 'Начать')); } }, 'Новая игра'),
+    el('button', { class: 'jelly soft', onclick: album }, 'Находки'),
+    el('div', { class: 'row' }, toggles()),
+    el('small', {}, 'Бесплатная фанатская игра. Не связана с Team Salvato.')
+  ));
+  if (!S.agreed) {
+    const l = el('div', { class: 'layer ui' }, el('div', { class: 'card' },
+      el('h3', {}, 'Перед игрой'),
+      el('p', {}, 'Это бесплатная фанатская игра по мотивам Doki Doki Literature Club! Она не связана с Team Salvato и не одобрена ими.'),
+      el('p', {}, 'Сначала стоит пройти оригинал: ', el('a', { href: 'https://ddlc.moe', target: '_blank', rel: 'noopener' }, 'ddlc.moe'), '. В нём есть тяжёлые темы. В этой истории их нет.'),
+      el('p', {}, 'Здесь нарочно лагает, мигает и «ломается». Так задумано. Если мигание мешает, включи спокойный режим.'),
+      el('div', { class: 'row' }, toggles()[1]),
+      el('button', { class: 'jelly agree', onclick: () => { S.agreed = true; save(); l.remove(); SFX.yay(); } }, 'Понятно, играть')));
+    app.append(l);
+  }
+}
+$('#box').addEventListener('click', e => { if (!e.target.closest('#tools')) advance(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return $$('.layer.ui .close').pop()?.click();
+  if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button,a,[data-hot]')) { e.preventDefault(); if (!e.repeat) advance(); }
+});
+$('#logBtn').addEventListener('click', () => layer(el('h3', {}, 'История'), el('div', { class: 'log' }, history_.slice(-30).map(([n, t]) => el('div', {}, n ? el('b', {}, n + ': ') : null, t)))));
+$('#autoBtn').addEventListener('click', () => { auto = !auto; skip = false; toolState(); SFX.tap(); if (auto && tapFn && !typing) setTimeout(advance, 900); });
+$('#skipBtn').addEventListener('click', () => { skip = !skip; auto = false; toolState(); SFX.tap(); if (skip) { if (typing) typing.now = true; else setTimeout(advance, 80); } });
+$('#albumBtn').addEventListener('click', album);
+$('#sndBtn').addEventListener('click', () => { S.mute = !S.mute; applyOpts(); SFX.tap(); });
+$('#menuBtn').addEventListener('click', () => layer(el('h3', {}, 'Пауза'), el('div', { class: 'row' }, toggles()), el('p', {}, 'Игра сохраняется в начале каждой главы.'), el('button', { class: 'jelly home', onclick: () => title() }, 'В главное меню')));
+addEventListener('pointerdown', () => { S.taps = (S.taps || 0) + 1; }, true);
+addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => document.hidden && save());
+addEventListener('pointerdown', function first() { removeEventListener('pointerdown', first); const t = tune; tune = null; music(t); });
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches && !S.agreed) S.calm = true;
+$('#backdrop').innerHTML = svg('club').replace(/data-hot="[^"]*"|tabindex="0"|role="button"/g, '').replace(/id="(w|sk)"/g, 'id="bd$1"').replace(/url\(#(w|sk)\)/g, 'url(#bd$1)');
+applyOpts(); title();
+window.__club = { play, state: () => S, get lag() { return lagN; }, get frozen() { return frozen; } };
+</script>
+</body>
+</html>
